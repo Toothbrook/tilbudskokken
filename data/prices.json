@@ -1,8 +1,8 @@
 {
- "week": 48,
- "catalogueProducts": 2010,
+ "week": 49,
+ "catalogueProducts": 1992,
  "additiveCheck": {
-  "checked": 320,
+  "checked": 333,
   "failed": 0,
   "probe": {
    "keys": [
@@ -29,7 +29,7 @@
    "query": "?include=declaration,nutrition_info",
    "declarationLike": []
   },
-  "flagged": 118
+  "flagged": 122
  },
  "flaggedProducts": {
   "20152": [
@@ -73,9 +73,6 @@
    "E339",
    "hærdet",
    "modificeret stivelse"
-  ],
-  "43005": [
-   "E450"
   ],
   "43905": [
    "E450",
@@ -125,6 +122,10 @@
    "E471",
    "E472"
   ],
+  "60151": [
+   "E472",
+   "E200"
+  ],
   "60153": [
    "E472",
    "E471"
@@ -133,6 +134,22 @@
    "E472",
    "E471"
   ],
+  "61542": [
+   "E472",
+   "E471"
+  ],
+  "62632": [
+   "E471",
+   "E472"
+  ],
+  "63139": [
+   "E471",
+   "E472"
+  ],
+  "63143": [
+   "E471",
+   "E472"
+  ],
   "63861": [
    "E471",
    "E472"
@@ -140,6 +157,9 @@
   "64746": [
    "E472",
    "E471"
+  ],
+  "71228": [
+   "E635"
   ],
   "71284": [
    "E450",
@@ -246,11 +266,11 @@
   "401010": [
    "modificeret stivelse"
   ],
-  "401042": [
-   "E471"
-  ],
-  "401045": [
+  "401046": [
    "hærdet"
+  ],
+  "410059": [
+   "E250"
   ],
   "410202": [
    "E451",
@@ -450,8 +470,8 @@
   ],
   "414520": [
    "E451",
-   "E120",
-   "E250"
+   "E250",
+   "E120"
   ],
   "414523": [
    "E451",
@@ -494,9 +514,6 @@
   ],
   "440285": [
    "modificeret stivelse"
-  ],
-  "450273": [
-   "E252"
   ],
   "450581": [
    "modificeret stivelse",
@@ -552,13 +569,15 @@
   "bulgur": [],
   "brunsauce": [],
   "medister": [
-   "clean · Medister 500 g 20 kr · 65 % hakket grisekød, 26 % vand, 3 % modificeret stivelse (kartoffel), majsstivelse, ærtestivelse, salt, tarm af gris, surhedsregulerende middel (E 331), tørret",
+   "clean · Medister 400 g 29 kr · 65 % hakket grisekød, 26 % vand, 3 % modificeret stivelse (kartoffel), salt, majsstivelse, ærtestivelse, surhedsregulerende middel (E 331), gærekstrakt, krydder",
    "clean · Medister 500 g 24.95 kr · 65 % hakket grisekød, 26 % vand, 3 % modificeret stivelse (kartoffel), majsstivelse, ærtestivelse, salt, tarm af gris, surhedsregulerende middel (E 331), tørret",
    "clean · Medister 400 g 34.95 kr · 65 % hakket grisekød, 26 % vand, 3 % modificeret stivelse (kartoffel), salt, majsstivelse, ærtestivelse, surhedsregulerende middel (E 331), gærekstrakt, krydder"
   ],
   "bacon": [
-   "clean · Bacon skiver 100 g 15 kr · Økologisk bryst af gris, salt",
+   "clean · Bacon i skiver 100 g 5 kr · Svinebryst, salt, antioxidant (E 301), konserveringsmiddel (E 250). Røget.",
+   "clean · Kalkun bacon 100 g 10 kr · Kalkunkød (92 %), salt, kartoffelstivelse, antioxidant (natriumascorbat), konserveringsmiddel (natriumnitrit).",
    "gluten · Crispy stick 360 g 34.95 kr · 39 % hakket grisekød, 22 % vand, 13 % panering (rasp (<b>hvedemel</b>, salt tilsat jod, gær), cornflakes (majsflager), paprika), 8 % hakket bacon (bryst af gris",
+   "clean · Bacon i skiver 100 g 9.95 kr · Svinebryst, salt, antioxidant (E 301), konserveringsmiddel (E 250). Røget.",
    "clean · Kalkun bacon 100 g 16.95 kr · Kalkunkød (92 %), salt, kartoffelstivelse, antioxidant (natriumascorbat), konserveringsmiddel (natriumnitrit).",
    "clean · Bacon i skiver 3 pk. 375 g 34.95 kr · Bryst af gris, salt, antioxidant (E 301), konserveringsmiddel (E 250).",
    "clean · Baconmix 300 g 19.11 kr · 91% svinekød, vand, salt, svineprotein, stabilisator (E 451),antioxidant (E 301), konserveringsmiddel (E 250).",
@@ -574,6 +593,9 @@
    "clean · Dadler i bacon 75 g 18.95 kr · Dadler (60 %): udstenede dadler. Bacon (40 %): svinebacon, salt, sukker, konserveringsmidler (E262, E250), krydderiekstrakter: krydderier, antioxidant (E301). R"
   ],
   "polser": [
+   "clean · Jægerpølse 100 g 10 kr · Grisekød (56%), grøntsager (30%) (persillerod, pastinak, sød kartofler, fennikel), kartoffelstivelse, vand, salt, fermenteret dextrose, konserveringsmiddel (nat",
+   "clean · Hotdog pølser 375 g 25 kr · 75 % grisekød, 14 % vand, 3 % kartoffelstivelse, 2 % salt, ærteprotein, <b>sojaprotein</b>, krydderier (peber, muskatnød, paprika, koriander, kardemomme, gurkem",
+   "clean · Wienerpølser 375 g 25 kr · 75 % grisekød, 14 % vand, 3 % kartoffelstivelse, 2 % salt, ærteprotein, <b>sojaprotein</b>, krydderier (peber, muskatnød, paprika, koriander, kardemomme, gurkem",
    "clean · Grillpølser 550 g 24.95 kr · 70 % hakket grisekød, 18 % vand, 5 % kartoffelstivelse, 2 % salt, <b>SOJAPROTEINKONCENTRAT</b>, protein af gris, krydderier (peber, paprika, hvidløg, muskatnød,",
    "clean · Hotdog pølser 500 g 24.95 kr · 80% grisekød, 10% vand, 3% <b>SOJAPROTEIN</b>, 2% kartoffelstivelse, salt, dextrose, løgpulver, stabilisator (E451), lammetarm, glukosesirup, krydderier (peber,",
    "gluten · Kyllinge pølser 300 g 17.95 kr · 84% kyllingekød, 7% vand, 3% modificeret stivelse (kartoffel), 3% salt, 2% glutenfri <b>hvedefibre</b>, stabilisatorer (E 451, E 331, E 330, E 262), surhedsregu",
@@ -588,8 +610,8 @@
    "gluten · Blodpølse 375 g 24.95 kr · Svineblod (32%), fedtafpuds, BYGGRYN, brun farin, rosiner, <b>RUGMEL</b>, æblemos (æbler, sukker, glucose-fructose sirup), krydderier, suppe, salt. Kogt i ikke ",
    "clean · Frankfurter 320 g 29.95 kr · Svinekød 82%, vand, kartoffelmel, salt, krydderier, løg, dextrose, gærekstrakter, krydderiekstrakter, stabilisator (E450), antioxidant (E301), smagsforstærker (",
    "clean · Kålpølser 4 stk. 320 g 36.95 kr · Til 100 g færdigvare er anvendt: Ingredienser: Svinekød 84g, oksekød 21g, salt, konserveringsmidler (E325, E250)), krydderier, antioxidant (E301), rom, krydderi",
-   "clean · Hotdog pølser 375 g 29.95 kr · 77% Grisekød, 12% vand, 3% kartoffelstivelse, 2% salt, ærteprotein, <b>SOJAPROTEIN</b>,krydderier (hvid peber, muskatnød, paprika, kardemomme, koriander, karry)",
-   "clean · Wienerpølser 375 g 29.95 kr · 75 % grisekød,<br>14 % vand, 3 % kaoelstivelse,<br>2 % salt, ærteprotein,<br><b>sojaprotein</b>, krydderier (peber,<br>muskatnød, paprika, koriander,<br>kardemo",
+   "clean · Hotdog pølser 375 g 29.95 kr · 75 % grisekød, 14 % vand, 3 % kartoffelstivelse, 2 % salt, ærteprotein, <b>sojaprotein</b>, krydderier (peber, muskatnød, paprika, koriander, kardemomme, gurkem",
+   "clean · Wienerpølser 375 g 29.95 kr · 75 % grisekød, 14 % vand, 3 % kartoffelstivelse, 2 % salt, ærteprotein, <b>sojaprotein</b>, krydderier (peber, muskatnød, paprika, koriander, kardemomme, gurkem",
    "clean · Grillpølser 300 g 25 kr · 75 % Svinekød, vand, kartoffelstivelse, ærteprotein, salt, <b>SOJAprotein</b>, krydderier, konserveringsmiddel: E250, stabilisator: E451, dextrose, oksekød, ant",
    "clean · Store grillpølser 375 g 29.95 kr · 75 % Svinekød, vand, kartoffelstivelse, ærteprotein, salt, <b>SOJAprotein</b>, krydderier, konserveringsmiddel: E250, stabilisator: E451, dextrose, oksekød, ant",
    "clean · Bayerske pølser 375 g 24.95 kr · Grisekød (67%), vand, spæk, <b>SOJAPROTEIN</b>, kartoffelstivelse, ærtemel, salt, svær, løg, stabilisator (E 451), krydderier, hydrolyseret <b>SOJAPROTEIN</b>, ",
@@ -599,7 +621,7 @@
    "clean · Brunchpølser 210 g 25.95 kr · Svinekød 77%, vand, salt, rapsolie, ærteprotein, kartoffelmel, krydderier, løg, stabilisator (E450), antioxidant (E301), dextrose, konserveringsmiddel (E250), l"
   ],
   "leverpostej": [
-   "gluten · Leverpostej 200 g 10 kr · Griselever 35%, vand, grisespæk, <b>HVEDEmel</b>, løg, betaglukan (<b>HAVREfibre</b>), maltodextrin, salt, sukker, gærekstrakt, <b>skummetMÆLKspulver</b>, <b>AN",
+   "free · Klassisk leverpostej 200 g 12 kr · 36 % økologisk lever af gris, 31 % økologisk spæk af gris, 26 % vand, 5 % økologisk tapiokastivelse, økologisk æblepulver, salt, økologisk løg, økologisk peber",
    "gluten · Lille leverpostej 175 g 10 kr · Griselever 34%, vand, grisespæk, <b>hvedemel</b>, <b>skummetmælkspulver</b>, løg, salt, sukker, gærekstrakt, <b>ansjoser</b>, krydderier og krydderurter, maltod",
    "gluten · Leverpostej 200 g 14.95 kr · Griselever 35%, vand, grisespæk, <b>HVEDEmel</b>, løg, betaglukan (<b>HAVREfibre</b>), maltodextrin, salt, sukker, gærekstrakt, <b>skummetMÆLKspulver</b>, <b>AN",
    "gluten · Stor leverpostej 400 g 15.95 kr · Griselever 33%, vand, grisespæk, <b>hvedemel</b>, <b>skummetmælkspulver</b>, løg, salt, sukker, gærekstrakt, <b>ansjoser</b>, krydderier og krydderurter, maltod",
@@ -608,8 +630,6 @@
    "free · Klassisk leverpostej 200 g 12.95 kr · 36 % økologisk lever af gris, 31 % økologisk spæk af gris, 26 % vand, 5 % økologisk tapiokastivelse, økologisk æblepulver, salt, økologisk løg, økologisk peber"
   ],
   "skinke": [
-   "clean · Italiensk skinke 70 g 15 kr · Til 100g færdigt produkt er anvendt 140g skinke, salt.",
-   "clean · Italiensk skinke 100 g 15 kr · Skinke (96%), salt, dextrose, smagsstoffer, antioxidant (natriumascorbat E301), konserveringsmiddel (natriumnitrit E250).",
    "clean · Kogt skinke 140 g 12.13 kr · 87% skinkekød, 9% vand, salt, salterstatter (kaliumchlorid), dextrose, stabilisator (E 451), antioxidant (E 301), konserveringsmiddel (E 250).",
    "clean · Peberskinke 100 g 14.95 kr · 92 % skinkekød,<br>4 % vand, 2,5 % salt, stabilisator (E 450),<br>0,2 % peber, dextrose, glukosesirup, antioxidant<br>(E 301), peberekstrakt, konserveringsmidde",
    "clean · Tysk landskinke 100 g 14.95 kr · 92 % skinkekød,<br>4 % vand, 2,5 % salt, stabilisator (E 450), dextrose,<br>glukosesirup, antioxidant (E 301), peberekstrakt,<br>konserveringsmiddel (E 250).",
@@ -624,11 +644,8 @@
    "gluten · Tortellini 250 g 13.16 kr · <b>HVEDEMEL</b>, 16% pasteuriseret <b>ÆG</b>, vand, <b>DURUMHVEDESEMULJE</b>, rasp (<b>HVEDEMEL</b>, salt, gør), kogt svinekød (svinekød, salt, krydderier, anti"
   ],
   "rogetfisk": [
-   "clean · Røget ørred 500 g 99 kr · 97 % REGNBUEØRRED (Oncorhynchus mykiss), salt. Opdrættet i Danmark.",
-   "clean · Varmrøget ørredside 450 g 99 kr · 98 % REGNBUEØRRED (Oncorhynchus mykiss), salt, 0,2 % peber.",
-   "clean · Varmrøget makrel 100 g 20 kr · 96% <b>MAKRELFILET</b> (Scomber scombrus), salt, konserveringsmiddel E262ii, peber 1%, røg.",
-   "clean · Varmrøget laks 100 g 20 kr · 97% <b>LAKS</b> (Salmo salar), salt, konserveringsmiddel E262ii, røg.",
-   "clean · Varmrøgetsej 100 g 20 kr · 97% ALASKASEJ (Gadus chalcogrammus), salt, konserveringsmiddel E262ii, røg.",
+   "clean · Varmrøget laks 150 g 35 kr · 97 % <b>LAKS</b> (Salmo salar), 1,6 % peber, salt, konserveringsmiddel (E 262ii). Kan indeholde rester af fiskeben.",
+   "clean · Koldrøget laks 180 g 35 kr · 96% <b>Laks</b> (Salmo salar), salt, røg.",
    "clean · Røget filet 120 g 14.95 kr · 92 % kam af gris, salt,<br>surhedsregulerende midler (E 262,<br>E 325 mikrobiel), vand, dextrose, stabilisatorer (E 450, E 451,<br>E 452), antioxidant (E 301), ",
    "clean · Røget medister 125 g 14.95 kr · Grisekød 71%, vand, løg, <b>SOYAprotein</b>, salt, surhedsregulerende midler (E 261, E 326), sukker, stabilisator (E 451), røgaroma, antioxidanter (E 301, rosma",
    "clean · Røget mørbrad 80 g 18.95 kr · 92 % mørbrad af gris, 4,6 % vand, salt,<br>dextrose, surhedsregulerende midler (E 262, E 325<br>mikrobiel), antioxidant (E 301), konserveringsmiddel (E 250).",
@@ -654,8 +671,6 @@
    "clean · Findelt makrel 125 g 14.95 kr · 60 % findelt <b>makrel</b> (Scomber scombrus), vand, 14 % tomatpasta, salt."
   ],
   "revetost": [
-   "clean · Mozzarella 13% 150 g 10 kr · <b>MÆLK</b>, antiklumpningsmiddel: kartoffelstivelse, salt, <b>MÆLKESYREKULTUR</b>, <b>osteløbe</b> (mikrobiel).",
-   "clean · Mozzarella 200 g 10 kr · <b>MÆLK</b>, kartoffelstivelse*, salt, <b>mælkesyrekultur</b>, <b>osteløbe</b> (mikrobiel). Fremstillet af pasteuriseret <b>mælk</b>.*Tilsættes udelukkende for ",
    "clean · Revet vegan topping 150 g 14.95 kr · Vand, modificeret stivelse, kokos- og rapsolie, kartoffelstivelse, salt, farve(beta-caroten), konserveringsmiddel (kaliumsorbat), surhedsregulerende middel (mæl",
    "clean · Revet hård ost 100 g 15.95 kr · <b>MÆLK</b>, salt, <b>osteløbe</b>, konserveringsmiddel (lysozym fra <b>ÆG</b>).",
    "clean · Mozzarella 13% 150 g 18.95 kr · <b>MÆLK</b>, antiklumpningsmiddel: kartoffelstivelse, salt, <b>MÆLKESYREKULTUR</b>, <b>osteløbe</b> (mikrobiel).",
@@ -678,9 +693,6 @@
    "clean · Piskefløde 36% fedt 500 ml 14.95 kr · <b>FLØDE</b> 36% fedt"
   ],
   "bonner": [
-   "clean · Kikærter 240 g 5 kr · 60 % økologiske udblødte og blancherede kikærter, 39,99 % vand, antioxidant (E 300).",
-   "clean · Kidneybønner 252 g 5 kr · Red kidney beans* (60%), vand (36,20%), ascorbinsyre (0,08%) *Økologiske",
-   "clean · Sorte bønner 252 g 5 kr · 60 % økologiske sorte bønner, 40 % vand.",
    "clean · Kikærter 240 g 7.86 kr · 60 % økologiske udblødte og blancherede kikærter, 39,99 % vand, antioxidant (E 300).",
    "clean · Kidneybønner 252 g 7.86 kr · Red kidney beans* (60%), vand (36,20%), ascorbinsyre (0,08%) *Økologiske",
    "clean · Sorte bønner 252 g 7.78 kr · 60 % økologiske sorte bønner, 40 % vand.",
@@ -707,7 +719,10 @@
    "clean · Peanut butter 300 g 25.95 kr · 99,5 % <b>jordnødder</b>, salt.<br><br>Kan indeholde spor af <b>mandler</b>, <b>hasselnødder</b>, <b>valnødder</b>, <b>cashewnødder</b>, <b>pekannødder</b>, <b>"
   ],
   "noedder": [
-   "clean · Grønne oliven 180 g 18 kr · 60% grønne oliven uden sten, vand, 9% <b>MANDLER</b>, havsalt, surhedsregulerende middel (E 330). Kan indeholde sten eller rester af sten.",
+   "gluten · Favorit mix 150 g 20 kr · Majskerner (EU), 20% <b>MANDLER</b>, 20% <b>CASHEWNØDDER</b>, 19% <b>JORDNØDDER</b>, 10% <b>PISTACIENØDDER</b>, <b>HVEDEMEL</b>, vegetabilsk olie (solsikke, <b>",
+   "trace · Smoke mix 150 g 20 kr · 32% <b>CASHEWNØDDER</b> (non-EU), 32% <b>MANDLER</b>, 29% <b>JORDNØDDER</b>, røgaroma, aroma, vegetabilsk olie (palme, solsikke). Kan indeholde spor af andre <b",
+   "clean · Nut mix 150 g 20 kr · 25% <b>MANDLER</b>*, 20% <b>HASSELNØDDER</b>*, rosiner, 20% <b>CASHEWNØDDER</b>*, 15% <b>VALNØDDER</b>*, vegetabilsk olie (<b>JORDNØDDE</b>, solsikke).<br>Kan i",
+   "clean · Sc&o mix 140 g 20 kr · 42% <b>MANDLER</b>, 28% <b>CASHEWNØDDER</b>, 23% <b>JORDNØDDER</b>, solsikkeolie, salt, <b>laktose</b> (<b>MÆLK</b>), løg, kartoffelstivelse, <b>YOGHURTPULVER</",
    "clean · Valnødder 70 g 12 kr · Økologiske <b>VALNØDDER</b>. Kan indeholde spor af <b>jordnødder</b>, <b>mandel</b>, <b>hassel-</b>, <b>cashew-</b>, pekan-, para-, og <b>pistacienødder</b>. <b",
    "clean · Cashewnødder 45 g 12 kr · Økologiske <b>CASHEWNØDDER</b>. Kan indeholde spor af <b>jordnødder</b>, <b>mandler</b>, <b>hassel-</b>, para-, pekan-, val-, og <b>pistacienødder</b>.",
    "clean · Mandler 90 g 12 kr · <b>MANDLER</b>, salt (0,8%). Kan indeholde spor af <b>cashewnødder</b>, <b>pistacienødder</b> og <b>jordnødder</b>.",
@@ -727,194 +742,174 @@
    "clean · Salat rosiner 450 g 22.5 kr · 99,5 % rosiner, solsikkeolie"
   ],
   "gaer": [
+   "clean · Gær 50 g 3 kr · Malteserkors. Økologisk gær. Pakket vægt 50 g. Kan indeholde spor af <b>SOJA</b>.",
    "clean · Tør gær 11.8 g 2.5 kr · Tørret bagegær, emulgator (E491).",
    "clean · Gær 50 g 1.5 kr · Gær",
    "clean · Gær 50 g 5.75 kr · Malteserkors. Økologisk gær. Pakket vægt 50 g. Kan indeholde spor af <b>SOJA</b>."
   ],
   "paprika": [
+   "clean · Paprika smoked 37 g 10 kr · Røget paprika.",
    "clean · Sød paprika 60 g 12.75 kr · Sød paprikapulver (97,9%), solsikkeolie (2%), rosmarin ekstrakt (0,1%).",
    "unknown · Røget paprika 65 g 11 kr"
   ],
-  "karry": [],
+  "karry": [
+   "clean · Karry 34 g 10 kr · Koriander (34%), gurkemeje (31%), bukkehornsfrø/bukkehornkløver, cayennepeber, spidskommen/spisskummen, fennikel, sort peber."
+  ],
   "spidskommen": [
+   "clean · Spidskommen 33 g 10 kr · Spidskommen/spisskummen.",
    "clean · Spidskommen 33 g 21.39 kr · Spidskommen/spisskummen."
   ],
   "chiliflager": [
    "trace · Cayennepeber 40 g 16.67 kr · Økologisk cayennepeber.<br><br>Kan indeholde spor af <b>hvede</b>, <b>byg</b>, <b>jordnødder</b>, <b>mælk</b>, <b>mandler</b>, <b>selleri</b> og <b>sennep</b>.",
    "clean · Chiliflager 55 g 6.5 kr · Chiliflager (100%)."
   ],
-  "oregano": [],
+  "oregano": [
+   "clean · Oregano 5 g 10 kr · Oregano"
+  ],
   "kanel": [
-   "clean · Stødt kanel 22 g 5 kr · Kanel",
-   "clean · Kanel hel 22 g 5 kr · Kanel",
+   "clean · Stødt kanel 40 g 10 kr · Kanel.",
    "gluten · Kanel gifflar 260 g 20.57 kr · <b>HVEDEmel</b>, vand, sukker, rapsolie, brunt farin, vegetabilsk hærdet fedt (raps), abrikoskerner, <b>MANDLER</b>, <b>skummetMÆLK</b>, <b>ÆG</b>, invertsukker",
-   "clean · Kanel hel 22 g 11.95 kr · Kanel",
-   "clean · Stødt kanel 45 g 11.95 kr · Økologisk Cassia kanel (100%)."
+   "clean · Kanel hel 22 g 11.95 kr · Kanel"
   ],
   "timian": [],
   "bagepulver": [
    "clean · Bagepulver 140 g 5.24 kr · Stivelse, hævemiddel: dinatriumdiphosphat, natriumhydrogencarbonat"
   ],
   "tacokrydderi": [
-   "free · Taco spice mix 40 g 5 kr · 42 % dextrose, 18 % salt, 6 % spidskommen, 6 % paprika, 6 % modificeret stivelse (majs), 6 % hvidløgspulver, 5 % løgpulver, 4 % chilipulver, 3 % naturlige aroma",
    "free · Taco spice mix 40 g 5.25 kr · 42 % dextrose, 18 % salt, 6 % spidskommen, 6 % paprika, 6 % modificeret stivelse (majs), 6 % hvidløgspulver, 5 % løgpulver, 4 % chilipulver, 3 % naturlige aroma"
   ]
  },
  "chains": {
   "365": {
    "label": "365discount",
-   "offers": 312,
-   "matched": 31,
+   "offers": 153,
+   "matched": 23,
    "people2": {
-    "rema": 596.05,
-    "with": 586.95,
+    "rema": 583.46,
+    "with": 572.17,
     "items": [
-     "aeg: 365 Coop skrabeæg 1× 35 kr",
-     "aeble: 365 Coop royal gala æbler* 2× 12 kr",
-     "gulerod: 365 Gulerødder fra lammefjorden 1× 5 kr",
-     "salat: 365 Coop mini romainesalat 1× 10 kr"
+     "agurk: 365 Coop agurk 3× 7 kr",
+     "banan: 365 Änglamark økologiske bananer 1× 22 kr"
     ]
    },
    "people4": {
-    "rema": 1146.61,
-    "with": 1003.66,
+    "rema": 983.41,
+    "with": 982.66,
     "items": [
-     "salat: 365 Coop mini romainesalat 1× 10 kr",
-     "aeble: 365 Coop royal gala æbler* 3× 12 kr",
-     "gulerod: 365 Gulerødder fra lammefjorden 2× 5 kr",
-     "aeg: 365 Coop skrabeæg 2× 35 kr"
+     "agurk: 365 Coop agurk 8× 7 kr"
     ]
    }
   },
   "netto": {
    "label": "Netto",
-   "offers": 427,
-   "matched": 33,
+   "offers": 207,
+   "matched": 23,
    "people2": {
-    "rema": 596.05,
-    "with": 567.56,
+    "rema": 583.46,
+    "with": 562.14,
     "items": [
-     "log: netto Danske løg 2× 5 kr",
-     "gulerod: netto Danske gulerødder 3× 5 kr",
-     "tomatpure: netto La campagna tomatpuré 1× 6 kr",
-     "ost: netto Cheese makers treasures skiveost 3× 9.97 kr",
-     "olie: netto Ollineo solsikke- eller rapsolie 1× 15 kr",
-     "persille: netto Dansk persille 2× 9 kr",
-     "aeble: netto Danske æbler 2× 12 kr",
-     "aeg: netto Øgo økologiske æg 1× 30 kr",
-     "agurk: netto Agurk 4× 5 kr"
+     "svinestrimler: netto Dansk nakkefilet eller ribbenssteg 2× 19.95 kr",
+     "log: netto Danske løg 1× 5 kr",
+     "gulerod: netto Danske gulerødder 1× 5 kr",
+     "persille: netto Dansk persille 1× 9 kr"
     ]
    },
    "people4": {
-    "rema": 1146.61,
-    "with": 960.08,
+    "rema": 983.41,
+    "with": 943.88,
     "items": [
-     "gulerod: netto Danske gulerødder 5× 5 kr",
-     "log: netto Danske løg 3× 5 kr",
-     "persille: netto Dansk persille 4× 9 kr",
-     "olie: netto Ollineo solsikke- eller rapsolie 1× 15 kr",
-     "aeble: netto Danske æbler 4× 12 kr",
-     "tomatpure: netto La campagna tomatpuré 1× 6 kr",
-     "ost: netto Cheese makers treasures skiveost 5× 9.97 kr",
-     "agurk: netto Agurk 7× 5 kr"
+     "svinestrimler: netto Dansk nakkefilet eller ribbenssteg 3× 19.95 kr",
+     "log: netto Danske løg 2× 5 kr",
+     "gulerod: netto Danske gulerødder 1× 5 kr",
+     "tomatpure: netto La campagna tomatpuré 1× 6 kr"
     ]
    }
   },
   "superbrugsen": {
    "label": "SuperBrugsen",
-   "offers": 498,
-   "matched": 27,
+   "offers": 276,
+   "matched": 22,
    "people2": {
-    "rema": 596.05,
-    "with": 601.52,
-    "items": [
-     "log: superbrugsen Danske løg fra månsson 1× 9 kr",
-     "kartofler: superbrugsen Danske kartofler fra storøhage  1× 12 kr"
-    ]
+    "rema": 583.46,
+    "with": 583.46,
+    "items": []
    },
    "people4": {
-    "rema": 1146.61,
-    "with": 1029.2,
+    "rema": 983.41,
+    "with": 973.45,
     "items": [
-     "log: superbrugsen Danske løg fra månsson 2× 9 kr",
-     "kartofler: superbrugsen Danske kartofler fra storøhage  3× 12 kr",
-     "hkgris: superbrugsen Coop hakket grisekød 8-12% eller julemedister 1× 39 kr"
+     "aeg: superbrugsen Dueholm økologiske æg 1× 15 kr"
     ]
    }
   },
   "lidl": {
    "label": "Lidl",
-   "offers": 706,
-   "matched": 41,
+   "offers": 538,
+   "matched": 39,
    "people2": {
-    "rema": 596.05,
-    "with": 564.14,
+    "rema": 583.46,
+    "with": 542.96,
     "items": [
-     "peber: lidl Pebermix 1× 16 kr",
-     "salat: lidl Freshona helbladet spinat 1× 8.95 kr",
-     "kartofler: lidl Danske kartofler 2× 12 kr",
-     "aeble: lidl Æbler 1× 25 kr",
-     "flaeskesteg: lidl Madværket flæskesteg 2× 19.95 kr",
-     "tomat: lidl Stilktomater 1× 12 kr",
-     "ost: lidl Milbona hvid ost i blok 1× 13.95 kr"
+     "hkgris: lidl Madværket hakket grisekød 1× 37.95 kr",
+     "tomat: lidl Stilktomater 2× 12 kr",
+     "agurk: lidl Agurk 3× 7 kr",
+     "aeg: lidl Henriettelund skrabeæg 1× 10 kr",
+     "ost: lidl Milbona hvid ost i blok 1× 13.95 kr",
+     "peber: lidl Rød peberfrugt 1× 6 kr",
+     "maelk: lidl Madværket økologisk mælk 3× 8 kr"
     ]
    },
    "people4": {
-    "rema": 1146.61,
-    "with": 1032.1,
+    "rema": 983.41,
+    "with": 922.41,
     "items": [
-     "peber: lidl Pebermix 1× 16 kr",
-     "salat: lidl Freshona helbladet spinat 1× 8.95 kr",
-     "kartofler: lidl Danske kartofler 3× 12 kr",
+     "ost: lidl Milbona hvid ost i blok 3× 13.95 kr",
      "aeble: lidl Æbler 2× 25 kr",
-     "hkgris: lidl Madværket hakket grisekød 1× 37.95 kr",
-     "squash: lidl Squash 2× 5 kr",
-     "tomat: lidl Stilktomater 3× 12 kr",
-     "ost: lidl Milbona hvid ost i blok 2× 13.95 kr"
+     "aeg: lidl Henriettelund skrabeæg 2× 10 kr",
+     "salat: lidl Freshona helbladet spinat 1× 8.95 kr",
+     "peber: lidl Rød peberfrugt 2× 6 kr",
+     "tomat: lidl Stilktomater 5× 12 kr",
+     "maelk: lidl Madværket økologisk mælk 2× 8 kr",
+     "agurk: lidl Agurk 4× 7 kr"
     ]
    }
   },
   "all": {
    "label": "All of them",
-   "offers": 1943,
-   "matched": 54,
+   "offers": 1174,
+   "matched": 50,
    "people2": {
-    "rema": 596.05,
-    "with": 546.08,
+    "rema": 583.46,
+    "with": 529.73,
     "items": [
-     "aeg: superbrugsen Dueholm økologiske æg 1× 15 kr",
      "log: netto Danske løg 1× 5 kr",
-     "feta: lidl Milbona hvid ost i blok 1× 13.95 kr",
-     "kartofler: superbrugsen Danske kartofler fra storøhage  2× 12 kr",
-     "agurk: netto Agurk 4× 5 kr",
-     "salat: lidl Freshona helbladet spinat 1× 8.95 kr",
-     "olie: netto Ollineo solsikke- eller rapsolie 1× 15 kr",
      "gulerod: netto Danske gulerødder 2× 5 kr",
-     "persille: netto Dansk persille 2× 9 kr",
-     "broccoli: lidl Freshona broccoli- eller blomkålsris 1× 9.95 kr",
-     "squash: lidl Squash 1× 5 kr",
-     "ost: lidl Milbona hvid ost i blok 1× 13.95 kr",
+     "tomatpure: netto La campagna tomatpuré 1× 6 kr",
+     "ost: lidl Milbona hvid ost i blok 2× 13.95 kr",
+     "aeble: lidl Æbler 1× 25 kr",
+     "aeg: lidl Henriettelund skrabeæg 1× 10 kr",
+     "salat: lidl Freshona helbladet spinat 1× 8.95 kr",
+     "persille: netto Dansk persille 1× 9 kr",
+     "agurk: 365 Coop agurk 4× 7 kr",
      "tomat: lidl Stilktomater 1× 12 kr",
-     "aeble: netto Danske æbler 1× 12 kr",
-     "banan: lidl Rainforestbanan 12× 1.75 kr"
+     "maelk: lidl Madværket økologisk mælk 1× 8 kr"
     ]
    },
    "people4": {
-    "rema": 1146.61,
-    "with": 938.3,
+    "rema": 983.41,
+    "with": 860.2,
     "items": [
-     "gulerod: netto Danske gulerødder 4× 5 kr",
-     "log: netto Danske løg 3× 5 kr",
-     "persille: netto Dansk persille 4× 9 kr",
-     "kartofler: superbrugsen Danske kartofler fra storøhage  4× 12 kr",
-     "olie: netto Ollineo solsikke- eller rapsolie 1× 15 kr",
-     "aeble: netto Danske æbler 3× 12 kr",
+     "svinestrimler: netto Dansk nakkefilet eller ribbenssteg 3× 19.95 kr",
+     "log: netto Danske løg 1× 5 kr",
+     "peber: lidl Rød peberfrugt 2× 6 kr",
      "salat: lidl Freshona helbladet spinat 1× 8.95 kr",
-     "squash: lidl Squash 2× 5 kr",
+     "gulerod: netto Danske gulerødder 1× 5 kr",
      "tomatpure: netto La campagna tomatpuré 1× 6 kr",
-     "ost: netto Cheese makers treasures skiveost 5× 9.97 kr",
-     "agurk: netto Agurk 11× 5 kr",
-     "tomat: lidl Stilktomater 2× 12 kr"
+     "ost: lidl Milbona hvid ost i blok 2× 13.95 kr",
+     "tomat: lidl Stilktomater 5× 12 kr",
+     "aeg: lidl Henriettelund skrabeæg 3× 10 kr",
+     "agurk: 365 Coop agurk 7× 7 kr",
+     "maelk: lidl Madværket økologisk mælk 6× 8 kr"
     ]
    }
   }
@@ -922,18 +917,11 @@
  "chainMatches": {
   "365": {
    "hkokse": [
-    "Coop hakket oksekød 14-18% 400 g 35 kr",
+    "Änglamark økologisk hakket oksekød 8-12% 400 g 55 kr",
     "Coop hakket oksekød 4-7% eller rose kyllingebrystfilet med lage 700 g 79 kr"
    ],
-   "hkblanding": [
-    "Coop cevapcici, frikadeller eller hakket gris & kalv 8-12% 300 g 29 kr"
-   ],
    "hkgris": [
-    "Coop hakket grisekød 8-12% eller julemedister 500 g 20 kr",
     "Coop hakket grisekød 8-12% eller julemedister 1 kg 49 kr"
-   ],
-   "gulerod": [
-    "Gulerødder fra lammefjorden 700 g 5 kr"
    ],
    "hakkedetomater": [
     "Coop økologiske hakkede tomater 400 g 7 kr"
@@ -941,17 +929,8 @@
    "olie": [
     "Santagata olivenolie squeeze 500 ml 40 kr"
    ],
-   "hvidlog": [
-    "Xtra! hvidløgsbaguette 350 g 12 kr",
-    "Coop koteletter, stegeflæsk, nakkekoteletter eller filet a la mørbrad med gyros/hvidløg 375 g 39 kr"
-   ],
    "kyllingfars": [
-    "Xtra! kyllingelårfilet, -inderfilet eller hakket kylling 7-10% 350 g 25 kr",
-    "Rose hakket kylling 7-10% 1 kg 45 kr"
-   ],
-   "salat": [
-    "Coop mini romainesalat 250 g 10 kr",
-    "K-salat bearnaisesauce 325 g 18 kr"
+    "Xtra! kyllingelårfilet, -inderfilet eller hakket kylling 7-10% 350 g 25 kr"
    ],
    "kaal": [
     "Spidskål 1 stk 12 kr"
@@ -959,44 +938,33 @@
    "agurk": [
     "Coop agurk 1 stk 7 kr"
    ],
-   "aeg": [
-    "Coop skrabeæg 15 stk 35 kr"
-   ],
    "kartofler": [
-    "Coop kartofler 450 g 10 kr",
-    "Irma små vildmosekartofler 650 g 12 kr",
-    "Peka brunede kartofler eller flødekartofler 700 g 18 kr"
+    "Irma små vildmose kartofler 1 stk 12 kr",
+    "Peka brunede kartofler eller flødekartofler* 700 g 18 kr"
    ],
    "aeble": [
-    "Coop æbleskiver 560 g 10 kr",
-    "Coop royal gala æbler* 8 stk 12 kr"
+    "Karen volf æbleskiver* 504 g 15 kr",
+    "Coop økologiske æbler 1 kg 20 kr"
    ],
    "smor": [
     "Lurpak smør eller smørbar 200 g 18 kr"
    ],
    "flaeskesteg": [
-    "Änglamark økologisk flæskesteg 500 g 49 kr",
-    "Coop mørbrad af gris eller flæskesteg  1,9 kg 99 kr"
-   ],
-   "svinestrimler": [
-    "Coop nakkefilet  1,1 kg 79 kr"
+    "Coop mørbrad af gris eller flæskesteg 1,9 kg 99 kr"
    ],
    "kyllingebryst": [
     "Xtra! kyllingelårfilet, -inderfilet eller hakket kylling 7-10% 350 g 25 kr",
-    "Xtra! kyllingebryst med lage, -lårfilet eller -lårmix 800 g 55 kr",
-    "Frijsenborg hel kylling, rose kyllingebryst eller -inderfilet 1 kg 69 kr"
+    "Coop hakket oksekød 4-7% eller rose kyllingebrystfilet med lage 700 g 79 kr"
    ],
    "kyllingelaar": [
     "Xtra! kyllingelårfilet, -inderfilet eller hakket kylling 7-10% 350 g 25 kr",
-    "Coop kyllingeover- eller underlår 700 g 29 kr",
-    "Xtra! kyllingebryst med lage, -lårfilet eller -lårmix 800 g 55 kr"
+    "Coop kyllingeover- eller underlår 700 g 29 kr"
    ],
    "moerbrad": [
-    "Coop koteletter, stegeflæsk, nakkekoteletter eller filet a la mørbrad med gyros/hvidløg 375 g 39 kr",
-    "Coop mørbrad af gris eller flæskesteg  1,9 kg 99 kr"
+    "Coop mørbrad af gris eller flæskesteg 1,9 kg 99 kr"
    ],
    "ost": [
-    "Castello dessertost* 125 g 18 kr",
+    "Castello dessertost 125 g 18 kr",
     "Coop skiveost 200 g 22 kr",
     "Cheasy eller klovborg skæreost 495 g 45 kr"
    ],
@@ -1007,11 +975,8 @@
    "rejer": [
     "Fiskefileter eller xtra rejer* 200 g 25 kr"
    ],
-   "helkylling": [
-    "Frijsenborg hel kylling, rose kyllingebryst eller -inderfilet 1 kg 69 kr"
-   ],
    "nudler": [
-    "Santa maria eller nissin nudler* 63 g 12 kr"
+    "Santa maria eller nissin nudler 63 g 12 kr"
    ],
    "banan": [
     "Änglamark økologiske bananer 1,3 kg 22 kr"
@@ -1020,42 +985,27 @@
     "Cultura a38 eller kefir* 1 kg 15 kr"
    ],
    "tun": [
-    "Elvira tun 102 g 10 kr",
     "Amanda luksusrogn, glyngøre tun eller sæby makrel 105 g 14 kr"
    ],
    "flaesk": [
     "Bornholmergrisen koteletter, nakkekoteletter eller stegeflæsk 400 g 39 kr"
-   ],
-   "sukker": [
-    "Coop sukker 1 kg 9 kr"
    ],
    "majs": [
     "Bonduelle majs 420 g 22 kr"
    ]
   },
   "superbrugsen": {
-   "hkokse": [
-    "Coop hakket oksekød 5-8% eller rose kyllingbrystfilet med lage  700 g 79 kr"
-   ],
    "hkblanding": [
     "Coop hakket gris & kalv 4-7% eller 8-12% 400 g 32 kr"
-   ],
-   "hkgris": [
-    "Coop hakket grisekød 8-12% eller julemedister 1 kg 39 kr"
-   ],
-   "log": [
-    "Danske løg fra månsson 1 kg 9 kr"
    ],
    "hakkedetomater": [
     "Coop finthakkede tomater 400 g 10 kr"
    ],
    "kyllingfars": [
-    "Coop hakket kylling 3-6% eller rose bbq kyllinge- brystfilet 700 g 55 kr",
     "Coop hakket kylling 3-6% eller xtra! kyllingelårfilet 800 g 59 kr"
    ],
    "salat": [
-    "Änglamark økologisk salat, skyllet og klar til brug 75 g 15 kr",
-    "K-salat remoulade eller mayonnaise 375 g 16 kr"
+    "K-salat bearnaisesauce 325 g 18 kr"
    ],
    "aeg": [
     "Dueholm økologiske æg 4 stk 15 kr"
@@ -1067,64 +1017,49 @@
     "Karen volf æbleskiver 504 g 15 kr",
     "Irma æble- eller bærgløgg 750 ml 29 kr"
    ],
-   "broccoli": [
-    "Broccoli 1 stk 12 kr"
-   ],
    "smor": [
-    "Kærgården smørbar 200 g 12 kr"
+    "Lurpak smør eller smørbar 200 g 18 kr"
    ],
    "mel": [
     "Valsemøllen hvedemel 2 kg 10 kr"
    ],
    "flaeskesteg": [
-    "Irma gourmetsaltet flæskesteg 500 g 45 kr",
-    "Coop mørbrad af gris eller flæskesteg 1,9 kg 99 kr"
+    "Irma gourmetsaltet flæskesteg 500 g 45 kr"
    ],
    "svinestrimler": [
     "Ribbensteg, kogestykke eller nakkesteg med svær 500 g 35 kr"
    ],
    "kyllingebryst": [
-    "Coop kyllingeinderfilet 300 g 35 kr",
     "Rose hel kylling, kyllingebrystfilet eller -hele lår 1 kg 75 kr"
    ],
    "kyllingelaar": [
-    "Xtra! hel kylling eller -lårfilet med skind 600 g 49 kr",
     "Coop hakket kylling 3-6% eller xtra! kyllingelårfilet 800 g 59 kr",
-    "Rose kylling hele lår 2 kg 69 kr"
+    "Rose hel kylling, kyllingebrystfilet eller -hele lår 1 kg 75 kr"
    ],
    "moerbrad": [
-    "Fyldt mørbrad med flødekartofler eller schnitzel med kartofler 1 stk 95 kr",
-    "Coop mørbrad af gris eller flæskesteg 1,9 kg 99 kr"
+    "Fyldt mørbrad med flødekartofler eller schnitzel med kartofler 1 stk 95 kr"
    ],
    "ost": [
-    "Mammen skiveost 140 g 15 kr",
     "Riberhus skiveost 200 g 25 kr",
     "Coop eller mammen guld skæreost 585 g 45 kr"
    ],
    "laks": [
     "Irma danske lakseportioner 200 g 49 kr",
-    "Glyngøre fersk laksefilet 400 g 69 kr",
-    "Glyngøre fersk laksefilet 600 g 99 kr"
+    "Glyngøre fersk laksefilet 400 g 69 kr"
    ],
    "hvidfisk": [
     "Irma rødspættefileter 450 g 45 kr"
    ],
    "rejer": [
-    "Xtra! rejer, coop blæksprutteringe, torpedo rejer eller fiskegratin med dildsauce 160 g 22 kr",
     "Irma håndpillede rejer 200 g 59 kr"
    ],
    "helkylling": [
-    "Xtra! hel kylling eller -lårfilet med skind 600 g 49 kr",
-    "Rose kylling hele lår 2 kg 69 kr"
-   ],
-   "hytteost": [
-    "Cheasy hytteost 500 g 24 kr"
+    "Rose hel kylling, kyllingebrystfilet eller -hele lår 1 kg 75 kr"
    ],
    "tun": [
     "Amanda yellowfin tun 105 g 10 kr"
    ],
    "flaesk": [
-    "Coop koteletter, skinkeschnitzler eller stegeflæsk\n 400 g 39 kr",
     "Coop koteletter eller stegeflæsk 900 g 65 kr"
    ],
    "honning": [
@@ -1143,7 +1078,7 @@
    ],
    "peber": [
     "Rød peberfrugt 1 stk 6 kr",
-    "Pebermix 500 g 16 kr"
+    "Butcher’s oksesteak med peberkant 250 g 39.95 kr"
    ],
    "olie": [
     "Primadonna spansk ekstra jomfruolivenolie 750 ml 49.95 kr",
@@ -1152,15 +1087,11 @@
    "skyr": [
     "Madværket skyr naturel 1 kg 19.95 kr"
    ],
-   "squash": [
-    "Squash 1 stk 5 kr"
-   ],
    "kyllingfars": [
     "Madværket hakket kyllingekød 400 g 29.95 kr"
    ],
    "salat": [
-    "Freshona helbladet spinat 450 g 8.95 kr",
-    "Frisk spinat 500 g 19 kr"
+    "Freshona helbladet spinat 450 g 8.95 kr"
    ],
    "tomat": [
     "Stilktomater 500 g 12 kr"
@@ -1168,8 +1099,11 @@
    "agurk": [
     "Agurk 1 stk 7 kr"
    ],
+   "aeg": [
+    "Henriettelund skrabeæg 8 stk 10 kr"
+   ],
    "maelk": [
-    "Madværket økologisk piskefløde eller sødmælk 250 ml 12 kr"
+    "Madværket økologisk mælk 1 l 8 kr"
    ],
    "havregryn": [
     "Madværket grov- eller finvalsede havregryn 1 kg 7.95 kr"
@@ -1190,20 +1124,20 @@
    ],
    "smor": [
     "Milbona letsaltet smør eller smørbar 200 g 9.95 kr",
-    "Deluxe smør med havsalt 250 g 14.95 kr"
+    "Deluxe smør med havsalt 250 g 12 kr"
    ],
    "mel": [
     "Belbake hvedemel 2 kg 9.95 kr"
    ],
    "flaeskesteg": [
-    "Madværket flæskesteg 500 g 19.95 kr"
+    "Madværket flæskesteg 500 g 24.95 kr"
    ],
    "rodkaal": [
-    "Freshona rødkål eller rødbeder i skiver 720 ml 10 kr"
+    "Beauvais herregårdsrødkål 720 g 12.95 kr"
    ],
    "svinestrimler": [
     "Madværket nakkekoteletter eller kamkoteletter 400 g 29.95 kr",
-    "Chef select kyllingevinger, -nuggets, -burger eller -schnitzel 500 g 35 kr",
+    "Kalkunoverlår eller -schnitzel af brystfilet 500 g 47.95 kr",
     "Butcher’s nakkefilet 1 kg 59.9 kr"
    ],
    "kyllingebryst": [
@@ -1215,15 +1149,12 @@
     "Madværket kyllingeinderfilet eller -brystfilet uden vand 1,8 kg 139 kr"
    ],
    "kyllingelaar": [
-    "Madværket kyllingelårfilet, -vinger, -overlår med ryg eller -underlår 400 g 20 kr",
+    "Madværket kyllingevinger, -lårfilet, -underlår eller -overlår med ryg 400 g 29.95 kr",
     "Kalkununderlår 900 g 44.95 kr",
     "Madværket kyllingebrystfilet eller hele -lår med ryg 1 kg 64.95 kr"
    ],
    "moerbrad": [
-    "Madværket grisemørbrad med bimørbrad 500 g 39.95 kr"
-   ],
-   "cremefraiche": [
-    "Madværket fraiche eller creme fraiche 500 g 12 kr"
+    "Madværket 3 x grisemørbrad 500 g 35 kr"
    ],
    "ost": [
     "Milbona hvid ost i blok 250 g 13.95 kr",
@@ -1245,19 +1176,14 @@
     "Thorfisk torskefileter 225 g 49.95 kr"
    ],
    "rejer": [
-    "Skipper koldtvandsrejer 300 g 35 kr"
+    "Skipper koldtvandsrejer 300 g 35 kr",
+    "Deluxe argentinske røde rejer 400 g 65 kr"
    ],
    "helkylling": [
     "Rose hel kylling 1,6 kg 49.95 kr"
    ],
-   "rodbeder": [
-    "Freshona rødkål eller rødbeder i skiver 720 ml 10 kr"
-   ],
    "feta": [
     "Milbona hvid ost i blok 250 g 13.95 kr"
-   ],
-   "banan": [
-    "Rainforestbanan 1 stk 1.75 kr"
    ],
    "yoghurt": [
     "Milbona yoghurt naturel 500 g 5.95 kr",
@@ -1267,6 +1193,9 @@
     "Mammen hytteost 200 g 8.95 kr",
     "Milbona hytteost 400 g 12.95 kr",
     "Mammen hytteost 450 g 14.95 kr"
+   ],
+   "avocado": [
+    "Avocado 500 g 15 kr"
    ],
    "tun": [
     "Amanda tun 150 g 10 kr"
@@ -1293,45 +1222,29 @@
  },
  "netto": {
   "hkokse": [
-   "Netto hakket oksekød 14-18% 400 g. pr. kg 75,00 400 g 30 kr til 2026-11-27"
+   "Netto hakket oksekød 8-12% 400 g. pr. kg 87,50 400 g 35 kr til 2026-12-04"
   ],
   "hkgris": [
-   "Flæsk i skiver, netto hakket grisekød 8-12% eller nakkekoteletter 250-400 g. pr. kg max. 76,00 250 g 19 kr til 2026-11-27",
    "Koteletter eller hakket grisekød 4-7% Spot 1000 g. 1 kg 49 kr til 2026-12-04"
   ],
   "log": [
    "Danske løg 1 kg. danmark. 1 kg 5 kr til 2026-12-04"
   ],
   "gulerod": [
-   "Danske gulerødder Pr. pose 1 kg. danmark. 1 kg 5 kr til 2026-12-04"
-  ],
-  "olie": [
-   "Ollineo solsikke- eller rapsolie 1 liter. max. 4 stk. pr. variant pr. kunde pr. dag til denne pris 1 l 15 kr til 2026-11-27"
-  ],
-  "kyllingfars": [
-   "Dansk hel kylling eller hakket kyllingekød 7-10% 800-1450 g. pr. kg max. 61,25 800 g 49 kr til 2026-11-27"
+   "Danske gulerødder 1 kg. danmark. 1 kg 5 kr til 2026-12-04"
   ],
   "kaal": [
-   "Dansk spidskål Pr. stk. danmark. 1 stk 12 kr til 2026-11-27"
-  ],
-  "agurk": [
-   "Agurk Pr. stk. udenlandsk. 1 stk 5 kr til 2026-11-27"
-  ],
-  "aeg": [
-   "Øgo økologiske æg 10 stk. str. m/l. pr. stk. 3,00 10 stk 30 kr til 2026-11-27"
-  ],
-  "maelk": [
-   "Arla lactofree mælk 1 liter. 1 l 14 kr til 2026-11-27"
+   "Øgo økologisk dansk hvidkål Pr. stk. pr. stk. danmark. 1 stk 15 kr til 2026-12-04"
   ],
   "kartofler": [
    "Harvest best perlekartofler 445 g. pr. kg 26,97 445 g 12 kr til 2026-12-04",
    "Samsø kartofler Pr. pose 1500 g. danmark. pr. kg 12,00 1,5 kg 18 kr til 2026-12-04"
   ],
   "aeble": [
-   "Danske æbler 1,5 kg. danmark. pr. kg 8,00 normalpris 25.- max. 6 stk. pr. kunde pr. dag til 1 1,5 kg 12 kr (før 25) til 2026-11-27"
+   "Pink lady æbler 8 stk. 1 kg. udenlandske. 1 kg 20 kr til 2026-12-04"
   ],
   "flaeskesteg": [
-   "Ovnklar dansk flæskesteg Pr. 1/2 kg uden ben. pr. kg 33,90 500 g 16.95 kr til 2026-11-27"
+   "Dansk nakkefilet eller ribbenssteg Pr. 1/2 kg pr. kg 39,90 500 g 19.95 kr til 2026-12-04"
   ],
   "rodkaal": [
    "Samsø økologiske rødkål 580 g. pr. kg 29,31 580 g 17 kr til 2026-12-04"
@@ -1341,30 +1254,19 @@
    "Koteletter eller hakket grisekød 4-7% Spot 1000 g. 1 kg 49 kr til 2026-12-04"
   ],
   "kyllingebryst": [
-   "Kyllingebrystfilet 400 g. pr. kg 62,50 400 g 25 kr til 2026-11-27",
    "Dansk kyllingefilet, -inderfilet eller -lårfilet 900-1000 g. pr. kg max. 76,67 900 g 69 kr til 2026-12-04"
   ],
   "kyllingelaar": [
-   "Kyllingeunderlår 600 g. pr. kg 41,67 600 g 25 kr til 2026-11-27",
    "Dansk kyllingefilet, -inderfilet eller -lårfilet 900-1000 g. pr. kg max. 76,67 900 g 69 kr til 2026-12-04"
   ],
-  "moerbrad": [
-   "Dansk svinemørbrad 1100-1450 g. pr. kg max. 71,82 1,1 kg 79 kr til 2026-11-27"
-  ],
   "ost": [
-   "Cheese makers treasures skiveost 180 g. pr. kg 55,39 normalpris 19,95 max. 6 stk. pr. variant pr. kunde pr. dag t 180 g 9.97 kr (før 19.95) til 2026-11-27",
-   "Klovborg skiveost 240 g. pr. kg 83,33 240 g 20 kr til 2026-11-27",
-   "Grønnelund eller mammen skæreost 450-690 g. pr. kg max. 86,67 450 g 39 kr til 2026-11-27"
+   "Cheasy eller riberhus skiveost 200-240 g. pr. kg max. 120,00 + pris 20: pr. kg max. 100,00 gælder kun med netto 200 g 24 kr til 2026-12-04"
   ],
   "persille": [
    "Dansk persille Pr. potte pr. potte. danmark. 1 stk 9 kr til 2026-12-04"
   ],
   "laks": [
-   "Fersk laksestykke 250 g. pr. kg 180,00 250 g 45 kr til 2026-11-27",
    "Netto fersk laksestykke 600 g. pr. kg 148,33 600 g 89 kr til 2026-12-04"
-  ],
-  "hvidfisk": [
-   "Velsmag rødspættefilet 400 g. pr. kg 172,50 400 g 69 kr til 2026-11-27"
   ],
   "rejer": [
    "Bådsmand varmrøget laks eller polar rejer 125-200 g. pr. kg max. 232,00 125 g 29 kr til 2026-12-04",
@@ -1375,27 +1277,16 @@
    "Velsmag oksekød i tern 400 g. pr. kg 137,50 400 g 55 kr til 2026-12-04"
   ],
   "helkylling": [
-   "Dansk hel kylling eller hakket kyllingekød 7-10% 800-1450 g. pr. kg max. 61,25 800 g 49 kr til 2026-11-27",
    "Løgismose hel kylling 1300-1650 g. pr. kg max. 76,15 1,3 kg 99 kr til 2026-12-04"
-  ],
-  "hytteost": [
-   "Cheasy hytteost eller revet mozzarella 150-250 g. pr. kg max. 80,00 150 g 12 kr til 2026-11-27"
-  ],
-  "avocado": [
-   "Øgo økologiske spisemodne avocadoer Pr. bakke 3 stk. udenlandske. pr. stk. 8,33 3 stk 25 kr til 2026-11-27"
   ],
   "tun": [
    "Glyngøre tun 105-150 g. pr. kg max. 95,24 105 g 10 kr til 2026-12-04"
   ],
   "flaesk": [
-   "Flæsk i skiver, netto hakket grisekød 8-12% eller nakkekoteletter 250-400 g. pr. kg max. 76,00 250 g 19 kr til 2026-11-27",
    "Dansk flæsk i skiver 1000 g. 1 kg 49 kr til 2026-12-04"
   ],
   "sukker": [
    "Dansukker dansk sukker Spot 2 kg. pr. kg 7,50 2 kg 15 kr til 2026-12-04"
-  ],
-  "mozzarella": [
-   "Cheasy hytteost eller revet mozzarella 150-250 g. pr. kg max. 80,00 150 g 12 kr til 2026-11-27"
   ],
   "lasagne": [
    "Barilla lasagneplader 500 g. pr. kg 20,00 500 g 10 kr til 2026-12-04"
@@ -1406,14 +1297,15 @@
  },
  "ingredients": {
   "hkokse": [
-   "TILBUD Hk. oksekød 15-18% 400 g 29 kr",
+   "Hk. oksekød 15-18% 400 g 37.95 kr",
    "Hk. oksekød 8-12% 800 g 76.95 kr"
   ],
   "hkblanding": [
+   "TILBUD Hk. gris & kalv 4-7% 400 g 29 kr",
    "Hk. gris & kalv 8-12% 500 g 29.95 kr"
   ],
   "hkgris": [
-   "TILBUD Hk. grisekød 8-12% 500 g 20 kr"
+   "Hk. grisekød 8-12% 500 g 24.95 kr"
   ],
   "log": [
    "Rødløg 500 g 8 kr",
@@ -1426,12 +1318,12 @@
    "Gulerødder 1 kg 12 kr"
   ],
   "hakkedetomater": [
-   "TILBUD Hakkede tomater 400 g 5 kr",
+   "Hakkede tomater 400 g 6.37 kr",
    "Tomat passata 500 g 8.69 kr",
    "Passata di pomodoro 680 g 15.95 kr"
   ],
   "bonner": [
-   "TILBUD Kidneybønner 252 g 5 kr",
+   "Sorte bønner 252 g 7.78 kr",
    "Kikærter 400 g 14.95 kr"
   ],
   "ris": [
@@ -1446,10 +1338,11 @@
    "Hvidløg i net 90 g 6 kr"
   ],
   "paprika": [
+   "TILBUD Paprika smoked 37 g 10 kr",
    "Røget paprika 65 g 11 kr"
   ],
   "spidskommen": [
-   "Spidskommen 33 g 21.39 kr"
+   "TILBUD Spidskommen 33 g 10 kr"
   ],
   "salt": [
    "Salt m/jod 800 g 4.4 kr",
@@ -1470,21 +1363,22 @@
    "Sort peber 50 g 10.67 kr"
   ],
   "kyllingfars": [
-   "Hk. kyllingekød 7-10% 400 g 29.95 kr"
+   "TILBUD Hk. kyllingekød  4-7% 400 g 29 kr"
   ],
   "salat": [
    "Øko. spinat 75 g 10 kr",
-   "Iceberg salat 1 stk 13 kr"
+   "TILBUD Hjertesalat 1 stk 12 kr"
   ],
   "kaal": [
    "Hvidkål 7 kr/kg 7 kr"
   ],
   "tomat": [
-   "TILBUD Cherryblommetomat 250 g 10 kr",
-   "Øko. tomater 400 g 16 kr"
+   "Cherryblommetomat 250 g 12 kr",
+   "Øko. tomater 400 g 16 kr",
+   "Cherrytomater, stilk 500 g 25 kr"
   ],
   "agurk": [
-   "TILBUD Agurk 1 stk 7 kr"
+   "Agurk 1 stk 10 kr"
   ],
   "aeg": [
    "Frilandsæg 6 stk 26.15 kr",
@@ -1500,15 +1394,14 @@
    "Havregryn grovvalsede 1 kg 7.95 kr"
   ],
   "kartofler": [
-   "Øko. kartofler 1 kg 10 kr",
-   "Skrælle kartofler 2 kg 18 kr"
+   "TILBUD Skrælle kartofler 2 kg 10 kr"
   ],
   "aeble": [
    "Royal gala æbler 1 stk 2.5 kr",
    "Æbler i pose 1,5 kg 18 kr"
   ],
   "broccoli": [
-   "Broccoli 1 stk 15 kr"
+   "TILBUD Broccoli 1 stk 10 kr"
   ],
   "frostgront": [
    "Hakket spinat 750 g 9.95 kr"
@@ -1521,24 +1414,24 @@
    "Hvedemel 2 kg 9.95 kr"
   ],
   "flaeskesteg": [
-   "Ribbenssteg 900-1200g 900 g 79 kr",
-   "TILBUD Økologisk flæskesteg 115,86 kr/kg 115.86 kr",
+   "TILBUD Flæskesteg 20,16 kr/kg 20.16 kr",
    "Flæskesteg 1,5-1,8 kg 1,5 kg 125 kr"
   ],
   "rodkaal": [
    "Rødkål 7 kr/kg 7 kr"
   ],
   "svinestrimler": [
+   "TILBUD Xl schnitzel 225 g 29 kr",
    "Koteletter 400 g 29.95 kr",
-   "Nakkefilet 1100-1400g 1,1 kg 89 kr"
+   "TILBUD Nakkefilet 1100-1400g 1,1 kg 79 kr"
   ],
   "kyllingebryst": [
-   "Kyllingebrystfilet 280 g 27.95 kr",
-   "TILBUD Kyllingebrystfilet 450 g 29 kr"
+   "TILBUD Kyllingebrystfilet 280 g 25 kr",
+   "Kyllingeinderfilet 350 g 29.95 kr",
+   "Kyllingebrystfilet 450 g 34.95 kr"
   ],
   "kyllingelaar": [
-   "TILBUD Kyllingeoverlår 400 g 10 kr",
-   "Kyllingeoverlår 800 g 29.95 kr",
+   "TILBUD Kyllingeoverlår 800 g 25 kr",
    "Lår m/havsalt & peber 825 g 32.95 kr",
    "Hele kyllingelår 1,25 kg 44.95 kr"
   ],
@@ -1550,10 +1443,11 @@
    "Blomkål 1 stk 18 kr"
   ],
   "karry": [
+   "TILBUD Karry 34 g 10 kr",
    "EST Karry 50 g 15 kr"
   ],
   "moerbrad": [
-   "Grisemørbrad 47,94 kr/kg 47.94 kr",
+   "Mørbrad 500-700g 500 g 79 kr",
    "Kalvemørbrad 1,4 kg 479 kr"
   ],
   "champignon": [
@@ -1561,7 +1455,7 @@
    "Champignon 400 g 20 kr"
   ],
   "cremefraiche": [
-   "Cremefraiche 18% 250 g 12.95 kr",
+   "TILBUD Cremefraiche 18% 250 g 12 kr",
    "Creme fraiche 18% 500 g 18.95 kr"
   ],
   "floede": [
@@ -1569,7 +1463,7 @@
    "Piskefløde 36% fedt 500 ml 14.95 kr"
   ],
   "ost": [
-   "Cheddar ost 100 g 14.95 kr",
+   "TILBUD Port gudhjem 100 g 12 kr",
    "Røgeost 175 g 16.95 kr",
    "Xl skiveost 45+ 200 g 19.95 kr",
    "Gouda skiveost 48+ 300 g 22.46 kr",
@@ -1577,26 +1471,26 @@
    "Kronekilde 30+ mild mk 651 g 42.95 kr"
   ],
   "porre": [
-   "TILBUD Porrer 1 stk 4 kr"
+   "Porrer 1 stk 6 kr"
   ],
   "persille": [
    "Persille 1 stk 10 kr"
   ],
   "laks": [
-   "TILBUD Laksefileter 225 g 39 kr",
-   "Lakseportioner 400 g 63.96 kr"
+   "Laksefileter 225 g 43.95 kr",
+   "Lakseportioner 400 g 63.96 kr",
+   "TILBUD Hel laksefilet 600 g 89 kr"
   ],
   "hvidfisk": [
-   "TILBUD Danske rødspættefileter 225 g 39 kr",
-   "Danske rødspættefileter 400 g 59 kr",
+   "Torskefileter 225 g 49.95 kr",
+   "TILBUD Danske rødspættefileter 400 g 59 kr",
    "Store vesterhavs rødspætter 500 g 59.95 kr"
   ],
   "soja": [
    "Sojasauce 250 ml 34.03 kr"
   ],
   "rejer": [
-   "Tempurarejer 160 g 15 kr",
-   "Vannamei rejer rå 200 g 29.95 kr"
+   "TILBUD Ekstra store rejer 200 g 20 kr"
   ],
   "roedelinser": [
    "Røde splitlinser 400 g 16.95 kr"
@@ -1608,10 +1502,10 @@
    "EST Oksekød i tern 500 g 60 kr"
   ],
   "helkylling": [
-   "Hel kylling 1,35 kg 49.95 kr"
+   "TILBUD Hel kylling 1,35 kg 49 kr"
   ],
   "rodbeder": [
-   "Øko. rødbeder 1 kg 13 kr"
+   "TILBUD Øko. rødbeder 1 kg 5 kr"
   ],
   "citron": [
    "Citron spanien kl. 1 1 stk 5 kr",
@@ -1620,7 +1514,7 @@
   "rugbrod": [
    "Schwarzbrød 560 g 5.54 kr",
    "Solsikkerugbrød 600 g 9.75 kr",
-   "TILBUD Barbaras 850 g 15 kr",
+   "TILBUD Solsikke rugbrød 1,08 kg 15 kr",
    "Groft rugbrød 1,12 kg 18 kr"
   ],
   "nudler": [
@@ -1636,6 +1530,7 @@
    "Bulgur 400 g 15.16 kr"
   ],
   "oregano": [
+   "TILBUD Oregano 5 g 10 kr",
    "EST Oregano (tørret) 10 g 12 kr"
   ],
   "feta": [
@@ -1649,7 +1544,7 @@
   ],
   "citrus": [
    "Clementin spanien 1 stk 2.5 kr",
-   "Øko. clementiner 500 g 15 kr",
+   "TILBUD Øko. clementiner 500 g 10 kr",
    "Clementin land se vare 1 kg 18 kr"
   ],
   "yoghurt": [
@@ -1661,7 +1556,8 @@
   ],
   "noedder": [
    "Mandler 100 g 8.95 kr",
-   "TILBUD Grønne oliven 180 g 18 kr",
+   "TILBUD Favorit mix 150 g 20 kr",
+   "Grønne oliven 180 g 22.95 kr",
    "Pistacienødder 200 g 24.05 kr",
    "Hasselnøddecreme 400 g 29.3 kr"
   ],
@@ -1673,9 +1569,9 @@
   ],
   "rogetfisk": [
    "Ørredfilet 80 g 12.77 kr",
-   "TILBUD Varmrøget makrel 100 g 20 kr",
+   "Varmrøget makrel 100 g 24.75 kr",
    "Varmrøget laks 125 g 29.95 kr",
-   "TILBUD Røget ørred 500 g 99 kr"
+   "TILBUD Koldrøget laks 180 g 35 kr"
   ],
   "tun": [
    "Tun i vand 140 g 9.95 kr",
@@ -1688,25 +1584,25 @@
    "Stegeflæsk i skiver 400 g 29.95 kr"
   ],
   "medister": [
-   "TILBUD Medister 500 g 20 kr ⚠ modificeret stivelse"
+   "Medister 500 g 24.95 kr ⚠ modificeret stivelse"
   ],
   "bacon": [
-   "TILBUD Bacon skiver 100 g 15 kr"
+   "Bacon skiver 100 g 19.95 kr"
   ],
   "polser": [
    "Grillpølser 250 g 25.03 kr"
   ],
   "burgerboller": [
-   "TILBUD Burgerboller 330 g 10 kr"
+   "Burgerboller 330 g 15 kr"
   ],
   "tacokrydderi": [
-   "TILBUD Taco spice mix 40 g 5 kr ⚠ modificeret stivelse"
+   "Taco spice mix 40 g 5.25 kr ⚠ modificeret stivelse"
   ],
   "wraps": [
    "Øko tortilla, medium 320 g 15.95 kr"
   ],
   "revetost": [
-   "TILBUD Mozzarella 200 g 10 kr",
+   "Mozzarella 200 g 14.36 kr",
    "Mozzarella 400 g 23.96 kr"
   ],
   "brunsauce": [
@@ -1716,10 +1612,12 @@
    "Græskarkerneboller 438 g 14.95 kr"
   ],
   "toast": [
-   "TILBUD Limpan 900 g 15 kr"
+   "Grov cafesandwich 400 g 22.5 kr",
+   "Fuldkornsklemmer 420 g 24.75 kr",
+   "Limpan 900 g 26.95 kr"
   ],
   "sukker": [
-   "TILBUD Sukker 1 kg 6 kr",
+   "Sukker 1 kg 7.5 kr",
    "Sukker 2 kg 21.95 kr"
   ],
   "leverpostej": [
@@ -1727,14 +1625,15 @@
    "Stor leverpostej 400 g 15.95 kr"
   ],
   "skinke": [
-   "TILBUD Italiensk skinke 70 g 15 kr"
+   "Italiensk skinke 70 g 18.38 kr"
   ],
   "pizzadej": [
    "Pizzadej 275 g 9.95 kr"
   ],
   "mozzarella": [
    "Mozzarella 125 g 6.95 kr",
-   "TILBUD Mozzarella 200 g 10 kr",
+   "Mini mozzarella 150 g 14.34 kr",
+   "Mozzarella 200 g 14.36 kr",
    "Mozzarella 400 g 23.96 kr"
   ],
   "lasagne": [
@@ -1765,13 +1664,12 @@
    "Bagepulver 140 g 5.24 kr ⚠ phosphat"
   ],
   "kanel": [
-   "TILBUD Stødt kanel 22 g 5 kr",
-   "Stødt kanel 45 g 11.95 kr"
+   "TILBUD Stødt kanel 40 g 10 kr"
   ],
   "majs": [
    "Majs 140 g 7.14 kr",
    "Majs 285 g 7.91 kr",
-   "TILBUD Majs 420 g 18 kr"
+   "Majs 420 g 36.5 kr"
   ],
   "timian": [
    "EST Timian (tørret) 10 g 12 kr"
