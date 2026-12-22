@@ -128,6 +128,7 @@ h1 em{font-style:normal;color:var(--sale)}
 .kind{margin-top:8px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-family:var(--body);font-size:12px;font-weight:700;cursor:pointer;display:inline-block}
 .kind[aria-pressed="true"]{background:var(--tag);color:var(--tag-ink);border-color:var(--tag)}
 .day.treat{border-color:var(--tag);box-shadow:inset 4px 0 0 var(--tag)}
+.dry{font-size:12px;color:var(--muted)}
 .weekhint{margin:0 0 10px;font-size:13px;color:var(--muted)}
 .export{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px;margin:0 0 12px}
 .export b{font-size:14px;flex-basis:100%}
@@ -644,6 +645,8 @@ function weekView(){
 // vegetables shrink, and the water a method adds ends up in the pot.
 const plain = h => h.replace(/<[^>]+>/g, '');
 const COOKED = { ris: 2.6, pasta: 2.3, bulgur: 2.5, nudler: 2.3, roedelinser: 2.5, lasagne: 1.8 };
+// Bought and listed dry, eaten cooked: plates always give the cooked weight and say so.
+const GRAIN = { ris: 'rice', pasta: 'pasta', bulgur: 'bulgur', nudler: 'noodles' };
 const SIDES = ['ris', 'pasta', 'bulgur', 'kartofler', 'rugbrod', 'burgerboller', 'wraps', 'boller', 'toast'];
 const SIDE_NAME = { ris: 'rice', pasta: 'pasta', bulgur: 'bulgur', kartofler: 'potatoes', salat: 'salad', rodbeder: 'beetroot', tomat: 'tomatoes' };
 const EACH_NAME = { rugbrod: ['slice of rye', 'slices of rye'], burgerboller: ['bun', 'buns'], wraps: ['tortilla', 'tortillas'],
@@ -655,21 +658,29 @@ const half = n => { const r = Math.max(0.5, Math.round(n * 2) / 2); return (Math
 const many = (n, [one, more]) => `${half(n)} ${Math.round(n * 2) / 2 > 1 ? more : one}`;
 function plate(m, i){
   const lines = ingOf(m.id), f = SCALE * state.members[i].kcal / AVG() / m.base;
-  if (m.base === 1) return lines.filter(([k]) => ING[k].group !== 'spice').map(([k, g]) => `${plain(amount(k, g * f))} ${ING[k].n.toLowerCase()}`);
+  if (m.base === 1) return lines.filter(([k]) => ING[k].group !== 'spice').map(([k, g]) => GRAIN[k] ? `${r10(g * f * COOKED[k])} cooked ${GRAIN[k]}` : `${plain(amount(k, g * f))} ${ING[k].n.toLowerCase()}`);
   const sides = m.sides || (m.mixed ? [] : SIDES), parts = [], pieceKeys = new Set(m.pieces?.[2] || []);
   // Water a method adds ends up in the pot, or in the pieces when the whole dish is pieces (pancakes).
   const water = (m.water || 0) * 0.85 * f;
   let main = m.pieces && m.mixed ? 0 : water, piece = m.pieces && m.mixed ? water : 0;
+  // Rice and lentils cooked in the dish (and pasta or noodles cooked in a soup) swell with that
+  // same water, so what they take up isn't counted again.
+  const inPot = k => k === 'roedelinser' || k === 'ris' || (GRAIN[k] && m.soup && m.mixed);
+  let soaked = 0; const within = [];
   for (const [k, g] of lines) {
-    const gi = g * f, i2 = ING[k];
-    if (sides.includes(k)) parts.push(i2.each ? many(gi / i2.each, EACH_NAME[k] || [`${i2.unit} ${i2.n.toLowerCase()}`, `${i2.unit} ${i2.n.toLowerCase()}`]) : `${r10(gi * cookedF(m, k))} ${SIDE_NAME[k] || i2.n.toLowerCase()}`);
+    const gi = g * f, i2 = ING[k], side = sides.includes(k) && !(m.pieces && pieceKeys.has(k));
+    if (!side && water && inPot(k)) soaked += gi * (COOKED[k] - 1);
+    if (!side && GRAIN[k] && !pieceKeys.has(k)) within.push(`${r10(gi * COOKED[k])} cooked ${GRAIN[k]}`);
+    if (side && GRAIN[k]) parts.push(`${r10(gi * COOKED[k])} cooked ${GRAIN[k]}`);
+    else if (side) parts.push(i2.each ? many(gi / i2.each, EACH_NAME[k] || [`${i2.unit} ${i2.n.toLowerCase()}`, `${i2.unit} ${i2.n.toLowerCase()}`]) : `${r10(gi * cookedF(m, k))} ${SIDE_NAME[k] || i2.n.toLowerCase()}`);
     else if (m.pieces && (m.mixed || i2.group === 'protein' || pieceKeys.has(k))) piece += gi * cookedF(m, k);
     else main += gi * cookedF(m, k);
   }
+  main -= Math.min(soaked, water);
   const out = [];
   if (m.pieces) { const n = m.pieces[1] / m.base * SCALE * state.members[i].kcal / AVG();
     out.push(n >= 0.75 ? `${many(n, m.pieces[0])} (≈ ${r10(piece)})` : `${r10(piece)} ${m.pieces[0][1]}`); }
-  if (main >= 15) out.push(`${r10(main)} ${m.main || 'of the dish'}${m.soup ? ` (≈ ${Math.max(1, Math.round(main / 100))} dl)` : ''}`);
+  if (main >= 15) out.push(`${r10(main)} ${m.main || 'of the dish'}${m.soup || within.length ? ` (${[m.soup ? `≈ ${Math.max(1, Math.round(main / 100))} dl` : '', within.length ? `incl. ${within.join(' and ')}` : ''].filter(Boolean).join(', ')})` : ''}`);
   return out.concat(parts);
 }
 function platesHtml(m, s){
@@ -716,7 +727,7 @@ function recipeParts(m){
   return { m, days,
     meta: `${TYPES[m.type]} · ${days.join(', ')} · ${String(nr).replace('.', ',')} portion${nr > 1 ? 's' : ''} · ${per(m.id).kcal} kcal per portion`,
     plates: state.members.map((mm, j) => `${PEOPLE() === 1 ? 'You' : nameOf(j)}: ${plate(m, j).map(plain).join(' · ')}`),
-    ings: ingOf(m.id).map(([k, g]) => `${plain(amount(k, g * f))} ${ING[k].n}`),
+    ings: ingOf(m.id).map(([k, g]) => `${plain(amount(k, g * f))} ${ING[k].n}${GRAIN[k] ? ' (uncooked)' : ''}`),
     steps: m.steps };
 }
 function recipeText(m){
@@ -796,7 +807,7 @@ function mealCard(m){
   const ings = ingOf(m.id).map(([key,g]) => { const i = ING[key], o = (SHOP.byKey[key] || cover(key, g*f)).o;
     const prod = o.est ? '' : `<span class="prod">${o.store === 'netto' ? 'Netto: ' : ''}${o.product}${o.desc ? ', '+o.desc.toLowerCase() : ''}</span>`;
     const lastWeek = !SHOP.byKey[key] && STOCK()[key];
-    return `<li><span>${i.n}${state.have[key] ? '<span class="athome">at home</span>' : lastWeek ? '<span class="athome">from last week</span>' : tag(o)}${warn(o)}${prod}</span><span class="amt num">${amount(key, g*f)}</span></li>`; }).join('');
+    return `<li><span>${i.n}${GRAIN[key] ? ' <span class="dry">uncooked</span>' : ''}${state.have[key] ? '<span class="athome">at home</span>' : lastWeek ? '<span class="athome">from last week</span>' : tag(o)}${warn(o)}${prod}</span><span class="amt num">${amount(key, g*f)}</span></li>`; }).join('');
   return `<article class="meal" id="m-${m.id}">
     <button class="meal-top" data-toggle="${m.id}" aria-expanded="${open}" aria-controls="b-${m.id}">
       <div><h3>${m.name}</h3><div class="dk">${m.dk}</div>
