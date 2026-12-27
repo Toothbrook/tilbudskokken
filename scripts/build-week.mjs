@@ -34,6 +34,14 @@ if (args.includes('--if-stale')) {
 
 // ---------- 1. offers
 let offers, week, source, catalogue = [], allOffers = null;
+// REMA's shelf prices and product checks from the last week they could be read. When REMA's API
+// says no, these are used (with their date shown on the site) instead of rough estimates.
+const SAVED_FILE = path.join(path.dirname(PRICES_OUT), 'catalogue.json'), SAVED_MAX_DAYS = 70;
+let saved = null, savedFrom = null;
+try {
+  saved = JSON.parse(await fs.readFile(arg('--saved') || SAVED_FILE, 'utf8'));
+  if (Date.now() - Date.parse(saved.at) > SAVED_MAX_DAYS * 864e5) saved = null;
+} catch { /* none yet */ }
 if (arg('--offers')) {
   const fx = JSON.parse(await fs.readFile(arg('--offers'), 'utf8'));
   offers = fx.products ? fx.products.map(p => parseProduct(p.href, p.text)).filter(Boolean) : fx.offers;
@@ -53,6 +61,11 @@ if (arg('--offers')) {
   }
   try { catalogue = await scrapeCatalogue(); }
   catch (e) { console.warn(`Catalogue failed, using fallback shelf prices: ${e.message}`); catalogue = []; }
+}
+const liveCatalogue = catalogue.length >= 1000;
+if (!catalogue.length && saved) {
+  catalogue = saved.products; savedFrom = saved.at;
+  console.log(`Using REMA's shelf prices saved ${savedFrom}: ${catalogue.length} products`);
 }
 if (!offers || offers.length < 15) { console.error(`Only ${offers?.length || 0} offers found. Keeping the previous plan.`); process.exit(1); }
 if (arg('--save-offers')) await fs.writeFile(arg('--save-offers'), JSON.stringify({ week, source, offers }, null, 1));
@@ -102,10 +115,10 @@ for (const key of USED) {
 
 // Skip products with additives worth avoiding whenever the same ingredient has a clean product.
 // Details are fetched only for packs that would otherwise be picked, a few rounds deep.
-const DETAILS = {};
+const DETAILS = savedFrom ? { ...saved.details } : {};
 let additiveCheck = { checked: 0, failed: 0, probe: null };
 const flagged = o => !!(o.id && DETAILS[o.id]?.additives?.length);
-if (!arg('--offers') || arg('--details')) {
+if ((!arg('--offers') && !savedFrom) || arg('--details')) {
   try {
     for (let round = 0; round < 6; round++) {
       const want = new Set();
@@ -132,7 +145,7 @@ for (const [key, gf] of Object.entries(GLUTEN.grain)) {
 }
 const GF_KEYS = new Set([...Object.keys(GLUTEN.grain), ...GLUTEN.check]);
 const glutenCheck = { checked: 0, free: 0 };
-if (!arg('--offers') || arg('--details')) {
+if ((!arg('--offers') && !savedFrom) || arg('--details')) {
   try {
     const want = new Set();
     for (const key of GLUTEN.check) if (USED.has(key)) for (const o of CANDIDATES[key]) if (/^\d+$/.test(o.id || '') && !(o.id in DETAILS)) want.add(o.id);
@@ -291,7 +304,7 @@ const offerList = [...offers]
   .map(o => ({ id: o.id, name: sentence(o.name), desc: o.desc ? sentence(o.desc) : '', size: sizeLabel(o.qty, o.unit), price: o.price,
     unitPrice: o.unitPrice, per: o.per, cat: o.cat, url: o.url }));
 
-const data = { ...week, source, generatedAt: new Date().toISOString(), shelfPrices: catalogue.length ? 'live' : 'estimated',
+const data = { ...week, source, generatedAt: new Date().toISOString(), shelfPrices: savedFrom ? 'saved' : catalogue.length ? 'live' : 'estimated', ...(savedFrom ? { shelfFrom: savedFrom } : {}),
   additives: { checked: additiveCheck.checked, flagged: additiveCheck.flagged }, netto: nettoSource ? { source: nettoSource, offers: netto.length } : null, seed, defaultPeople: 2, recipes, ing, offers: offerList };
 await fs.mkdir(path.dirname(OUT), { recursive: true });
 // Keep the outgoing week as prev-week.json: people who shop mid-week are still eating it for a few
@@ -318,8 +331,16 @@ await fs.writeFile(OUT, JSON.stringify(data) + '\n');
   everything.forEach(o => put(o, 'rema', false));
   (allOffers || offers).forEach(o => put(o, 'rema', true));
   netto.forEach(o => put(o, 'netto', true));
-  await fs.writeFile(path.join(path.dirname(OUT), 'products.json'), JSON.stringify({ week: data.week, year: data.year, products: [...P.values()] }) + '\n');
+  await fs.writeFile(path.join(path.dirname(OUT), 'products.json'), JSON.stringify({ week: data.week, year: data.year, ...(savedFrom ? { from: savedFrom } : {}), products: [...P.values()] }) + '\n');
   console.log(`Products to search: ${P.size}`);
+}
+// A good week: keep REMA's prices and what was checked for the next time they can't be read. A
+// product that couldn't be checked this week keeps its last known result.
+if (liveCatalogue && !arg('--offers')) {
+  const details = Object.fromEntries(Object.entries(saved?.details || {}));
+  for (const [id, d] of Object.entries(DETAILS)) if (d) details[id] = { additives: d.additives || [], gluten: d.gluten, at: data.generatedAt.slice(0, 10) };
+  const slim = everything.map(({ from, to, ...o }) => o);
+  await fs.writeFile(SAVED_FILE, JSON.stringify({ at: data.generatedAt.slice(0, 10), products: slim, details }) + '\n');
 }
 await fs.writeFile(PRICES_OUT, JSON.stringify({ week: week.week, catalogueProducts: catalogue.length, additiveCheck,
   flaggedProducts: Object.fromEntries(Object.entries(DETAILS).filter(([, d]) => d?.additives?.length).map(([id, d]) => [id, d.additives])),
@@ -329,4 +350,4 @@ await fs.writeFile(PRICES_OUT, JSON.stringify({ week: week.week, catalogueProduc
   chainMatches: Object.fromEntries(Object.entries(CHAIN).map(([id, c]) => [id, Object.fromEntries(Object.entries(c.options).map(([k, o]) => [k, o.map(x => `${x.product} ${x.label} ${x.price} kr`)]))])),
   netto: Object.fromEntries(Object.entries(NETTO).map(([k, o]) => [k, o.map(x => `${x.product} ${x.desc} ${x.label} ${x.price} kr${x.normal ? ` (før ${x.normal})` : ''} til ${x.till}`)])),
   ingredients: Object.fromEntries(Object.entries(OPTIONS).map(([k, o]) => [k, o.map(x => `${x.onSale ? 'TILBUD ' : x.est ? 'EST ' : ''}${x.product} ${x.label} ${x.price} kr${x.additives ? ' ⚠ ' + x.additives.join(',') : ''}`)])) }, null, 1) + '\n');
-console.log(`Week ${week.week} (${week.validFrom} → ${week.validTo}), shelf prices ${data.shelfPrices}. Wrote ${OUT}`);
+console.log(`Week ${week.week} (${week.validFrom} → ${week.validTo}), shelf prices ${data.shelfPrices}${savedFrom ? ` ${savedFrom}` : ''}. Wrote ${OUT}`);

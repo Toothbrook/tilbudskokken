@@ -581,7 +581,7 @@ function resultsHtml(){
   const rs = search(state.addQ);
   if (!rs.length) return `<p class="c l">Nothing matches “${state.addQ.replace(/[<>&]/g, '')}”. Try another word, in Danish.</p>`;
   const best = rs[0];
-  return `<p class="c l">Cheapest per ${perLabel(best)} first${NETTO_READY(DATA) ? ', at REMA 1000 and on offer at Netto' : ''}.</p>
+  return `<p class="c l">Cheapest per ${perLabel(best)} first${NETTO_READY(DATA) ? ', at REMA 1000 and on offer at Netto' : ''}.${DATA.shelfPrices === 'saved' ? ` REMA's normal prices are from ${savedDate()}.` : ''}</p>
     <ul class="alts">${rs.map(x => `<li><div><b>${x.n}</b><small>${STORE[x.s]} · ${x.d ? x.d + ' · ' : ''}${packLabel(x)}${x.o ? ' · <span class="offer">TILBUD</span>' : ''}</small></div>
       <span class="d num">${kr(x.p)}<small>${kr(perUnit(x))}/${perLabel(x)}</small></span>
       <button class="btn" data-add="${PRODUCTS.indexOf(x)}" aria-label="Add ${x.n} from ${STORE[x.s]}">Add</button></li>`).join('')}</ul>`;
@@ -1014,6 +1014,9 @@ function offersView(){
     <span class="p"><b>${kr(o.price)}</b><small>${kr(o.unitPrice)}/${o.per}</small></span></div>`).join('')}</section>`).join('')}</div>`;
 }
 
+// When REMA's price list can't be read, the build uses the last one it saved.
+const savedDate = () => { const t = new Date(DATA.shelfFrom + 'T12:00:00Z'); return `${t.getUTCDate()} ${['January','February','March','April','May','June','July','August','September','October','November','December'][t.getUTCMonth()]}`; };
+
 function kcalNote(){
   const got = plan().kcal, avg = AVG();
   if (anyAway()) return `Portions sized for ${sameK() ? `about ${num(avg)} kcal per person` : state.members.map((m, j) => `${nameOf(j)} ${num(m.kcal)}`).join(', ') + ' kcal'} a day; meals eaten out count as their usual share of the day.`;
@@ -1055,7 +1058,7 @@ function renderHouse(){
     ? `${Object.values(DATA.ing).filter(x => x.netto).length} things you might need are on offer at Netto this week. The list splits into a Netto part and a REMA part.`
     : "Buy Netto's offers when they're cheaper. Everything else stays at REMA.";
   $('#gfHint').textContent = state.gf
-    ? `${GF.recipes.length} of ${DATA.recipes.length} recipes can be made gluten-free this week. Only products labelled gluten-free, or whose ingredient list at REMA shows no gluten and no "may contain traces", go on the list. Always check the packet.`
+    ? `${GF.recipes.length} of ${DATA.recipes.length} recipes can be made gluten-free this week. Only products labelled gluten-free, or whose ingredient list at REMA shows no gluten and no "may contain traces", go on the list.${DATA.shelfPrices === 'saved' ? ` Ingredient lists were last checked ${savedDate()}.` : ''} Always check the packet.`
     : 'Only meals and products without gluten.';
   $('#cheapHint').textContent = state.cheap ? 'Off picks more vegetables, protein and fish, at a higher price.' : 'Picking for vegetables, protein and fish. Turn on for the lowest price.';
   document.querySelectorAll('.tg').forEach(b => b.setAttribute('aria-pressed', !!state.types[b.dataset.type]));
@@ -1063,7 +1066,7 @@ function renderHouse(){
   $('#totals').innerHTML = s.portions && !s.lines.length ? `<small>You have everything for this week already.</small>` : s.portions ? `<span><b class="num">${kr(s.total)} kr</b> <small>for the week</small></span>
     <span><b class="num">${kr(s.total/PEOPLE()/7)} kr</b> <small>per person per day</small></span>
     <span><b class="num">${s.portions}</b> <small>portions</small></span>
-    <span class="note">${kcalNote()} ${s.left.some(x => x.uses > 0) ? `${s.left.filter(x => x.uses > 0).length} things left from last week are used first (${kr(s.fromLast)} kr). ` : ''}${s.home.length ? `Leaving out ${s.home.length} thing${s.home.length > 1 ? 's' : ''} you have at home (${kr(s.saved)} kr).` : 'Everything on the list, salt and oil included.'} <b>${s.deals} of this week's offers</b> are on the list${s.dealSave >= 1 ? `, saving ${kr(s.dealSave)} kr against normal prices` : ''}.${all ? '' : ' Only the meals you picked are counted.'}${DATA.shelfPrices === 'estimated' ? ' Normal prices are estimates this week.' : ''}</span>`
+    <span class="note">${kcalNote()} ${s.left.some(x => x.uses > 0) ? `${s.left.filter(x => x.uses > 0).length} things left from last week are used first (${kr(s.fromLast)} kr). ` : ''}${s.home.length ? `Leaving out ${s.home.length} thing${s.home.length > 1 ? 's' : ''} you have at home (${kr(s.saved)} kr).` : 'Everything on the list, salt and oil included.'} <b>${s.deals} of this week's offers</b> are on the list${s.dealSave >= 1 ? `, saving ${kr(s.dealSave)} kr against normal prices` : ''}.${all ? '' : ' Only the meals you picked are counted.'}${DATA.shelfPrices === 'estimated' ? ' Normal prices are estimates this week.' : DATA.shelfPrices === 'saved' ? ` Normal prices are REMA's from ${savedDate()}; the offers are this week's.` : ''}</span>`
     : `<small>Pick at least one of breakfast, lunch or dinner.</small>`;
 }
 
