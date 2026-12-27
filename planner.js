@@ -25,7 +25,23 @@ export function cover(def, g) {
   return best;
 }
 
-export function createPlanner({ recipes, ing, seed = 0 }) {
+export function createPlanner({ recipes, ing, seed = 0, nut = {} }) {
+  // Special needs (opts.needs, from needRules in nutrients.js): each is one person's weekly goal for
+  // a nutrient, to reach or to stay under. Missing it costs the plan NEED_KR per person in the
+  // household times the share missed, so the cheapest week becomes the cheapest one that fits.
+  let needs = [], needKr = 0, got = [];
+  const NEED_KR = 400;
+  const NOTHING = {};
+  // Nutrients in one average portion of a set of lines, and what they do for the goals in a slot.
+  const at = (q, slot) => slot.days.reduce((n, d) => n + (q.home(d, slot.type) ? 1 : 0), 0) * q.scale;
+  const missed = (q, g) => Math.min(1, Math.max(0, (q.goal - g) / q.goal));
+  function penalty(c, slot) {
+    return needs.reduce((s, q, i) => {
+      const n = at(q, slot), a = (c.nut[q.n] || 0) * n;
+      return s + q.w * needKr * (q.cap ? Math.max(0, got[i] + a - q.goal) / q.goal - Math.max(0, got[i] - q.goal) / q.goal
+        : q.max ? Math.max(0, a / q.goal - c.size * c.kcal * n / q.kcal) : missed(q, got[i] + a) - missed(q, got[i]));
+    }, 0);
+  }
   // What's already in the cupboard (opts.stock, grams per ingredient) is used first and costs nothing.
   let stock = {};
   const coverK = (k, g) => cover(ing[k], g - (stock[k] || 0));
@@ -35,14 +51,17 @@ export function createPlanner({ recipes, ing, seed = 0 }) {
 
   // Resolve 'a|b' lines to whichever adds least, then price the meal against what's already bought.
   const alts = new Map(recipes.map(r => [r.id, r.ing.map(([spec, g]) => [spec.split('|').filter(k => ing[k]), g])]));
-  function evaluate(r, need, portions, size) {
-    const f = portions / r.base * size, add = {}, lines = [];
+  function evaluate(r, need, portions, size, slot) {
+    const f = portions / r.base * size, add = {}, lines = [], nutr = {};
+    const pull = needs.length && slot ? needs.map((q, i) => at(q, slot) * q.w * needKr / q.goal * (q.cap ? 0 : q.max ? 1 : got[i] < q.goal ? -1 : 0)) : null;
     let added = 0, kcal = 0, veg = 0, prot = 0, saved = 0;
     for (const [keys, g] of alts.get(r.id)) {
       let best = null;
       for (const k of keys) {
         const have = (need[k] || 0) + (add[k] || 0), d = coverK(k, have + g * f).cost - coverK(k, have).cost;
-        if (!best || d < best.d - 1e-9) best = { k, d };
+        // Between 'a|b' alternatives, the one that suits the needs is worth paying a bit more for.
+        const v = pull && keys.length > 1 ? d + needs.reduce((s, q, i) => s + pull[i] * ((nut[k] || NOTHING)[q.n] || 0) * g / 100 / r.base * size, 0) : d;
+        if (!best || v < best.v - 1e-9) best = { k, d, v };
       }
       if (!best) return null;
       const k = best.k;
@@ -51,14 +70,17 @@ export function createPlanner({ recipes, ing, seed = 0 }) {
       if (o?.onSale && o.normal) saved += g * f * (o.normal - o.price) / o.pack;
       kcal += ing[k].kcal * g / 100; prot += ing[k].p * g / 100;
       if (ing[k].group === 'produce') veg += g;
+      if (pull) for (const n in nut[k]) nutr[n] = (nutr[n] || 0) + nut[k][n] * g / 100 / r.base * size;
     }
     const protein = lines.find(k => ing[k].group === 'protein');
     // Quality per 600 kcal (so small and big meals compare fairly): vegetables, protein, fish.
     const per600 = 600 / Math.max(kcal, 1);
     const quality = 1 + Math.min(veg * per600 / 350, 1) * 0.7 + Math.min(prot * per600 / 40, 1) * 0.7
       + (protein && ing[protein].pg === 'fish' ? 0.35 : 0);
-    return { r, lines, portions, added, saved, perPortion: added / portions, savedPP: saved / portions, add, protein, quality,
-      carb: lines.find(k => CARBS.includes(k)), kcal: kcal / r.base };
+    const c = { r, lines, portions, added, saved, perPortion: added / portions, savedPP: saved / portions, add, protein, quality,
+      carb: lines.find(k => CARBS.includes(k)), kcal: kcal / r.base, size, nut: nutr, pen: 0 };
+    if (pull) c.pen = penalty(c, slot);
+    return c;
   }
 
   // Who eats at home: portions for a meal on a day (opts.eaters[day][type], each person counted by
@@ -92,9 +114,16 @@ export function createPlanner({ recipes, ing, seed = 0 }) {
   const DEAL = { cheap: 0, quality: 0.6 };
   let cheap = true;
   const net = (cost, saved) => cost - (cheap ? DEAL.cheap : DEAL.quality) * saved;
-  const rank = c => (cheap ? net(c.perPortion, c.savedPP) : (Math.max(0, net(c.perPortion, c.savedPP)) + 12) / (c.quality * c.quality)) * jitter(c.r.id);
+  const rank = c => (cheap ? net(c.perPortion, c.savedPP) : (Math.max(0, net(c.perPortion, c.savedPP)) + 12) / (c.quality * c.quality)) * jitter(c.r.id) + c.pen / c.portions / (cheap ? 1 : 4);
   const qOf = p => p.chosen.reduce((s, c) => s + c.quality * c.portions, 0) / p.portions;
-  const score = p => cheap ? net(p.total, p.saved) / p.portions : (Math.max(0, net(p.total, p.saved)) / p.portions + 12) / Math.pow(qOf(p), 2);
+  // The whole week against the goals: what's still missing or over, plus a little for lopsided meals.
+  const weekPenalty = p => needs.reduce((s, q) => {
+    const total = p.chosen.reduce((n, c) => n + (c.nut[q.n] || 0) * at(q, c.slot), 0);
+    const spikes = q.max && !q.cap ? p.chosen.reduce((n, c) => n + Math.max(0, (c.nut[q.n] || 0) * at(q, c.slot) / q.goal - c.size * c.kcal * at(q, c.slot) / q.kcal), 0) : 0;
+    return s + q.w * needKr * (q.max ? 2 * Math.max(0, total / q.goal - 1) + 0.25 * spikes : missed(q, total));
+  }, 0);
+  const score = p => scoreCost(p) + (needs.length ? weekPenalty(p) / p.portions / (cheap ? 1 : 4) : 0);
+  const scoreCost = p => cheap ? net(p.total, p.saved) / p.portions : (Math.max(0, net(p.total, p.saved)) / p.portions + 12) / Math.pow(qOf(p), 2);
 
   // A slot is named by its meal and days ("dinner:0,1"), so a meal the visitor picked stays put for
   // as long as the week has that slot.
@@ -103,11 +132,12 @@ export function createPlanner({ recipes, ing, seed = 0 }) {
 
   function greedy(people, slots, size, opener, fixed) {
     let need = {};
+    got = needs.map(() => 0);
     const chosen = [], used = new Set(Object.values(fixed)), protein = new Set(), family = {}, carbs = {};
     for (const [i, slot] of slots.entries()) {
       const portions = portionsOf(slot), pinned = fixed[slotKey(slot)];
       const pick = fit => recipes.filter(r => (pinned ? r.id === pinned : (i > 0 || !opener || r.id === opener) && !used.has(r.id)) && fit(r, slot))
-        .map(r => evaluate(r, need, portions, size)).filter(Boolean);
+        .map(r => evaluate(r, need, portions, size, slot)).filter(Boolean);
       // A treat day may fall back to a healthy recipe when the treats run out (gluten-free mode).
       let pool = pick(fits);
       if (!pool.length && !pinned && slot.kind === 'treat') pool = pick((r, sl) => fits(r, { ...sl, kind: 'healthy' }));
@@ -124,6 +154,7 @@ export function createPlanner({ recipes, ing, seed = 0 }) {
       const best = allowed.sort((a, b) => rank(a) - rank(b))[0];
       if (!best) return null;
       chosen.push({ ...best, slot });
+      needs.forEach((q, i) => { got[i] += (best.nut[q.n] || 0) * at(q, slot); });
       need = { ...need }; for (const k in best.add) need[k] = (need[k] || 0) + best.add[k]; used.add(best.r.id);
       if (slot.type === 'dinner') {
         if (best.protein) { protein.add(best.protein); const g = ing[best.protein].pg; family[g] = (family[g] || 0) + 1; }
@@ -138,9 +169,10 @@ export function createPlanner({ recipes, ing, seed = 0 }) {
 
   // people: household size; treat: 7 booleans (day 0 = first day of the offer week); kcal: per person
   // per day; opts.cheap: prioritise the cheapest week (default) or the most nourishing one;
-  // opts.fixed: { slotKey: recipeId } meals the visitor picked themselves.
+  // opts.fixed: { slotKey: recipeId } meals the visitor picked themselves; opts.needs: special needs.
   function plan(people, treat = Array(7).fill(false), kcal = 2000, opts = {}) {
     cheap = opts.cheap !== false; stock = opts.stock || {};
+    needs = opts.needs || []; needKr = NEED_KR * people;
     const eaters = opts.eaters || null;
     eat = (d, t) => eaters ? (eaters[d]?.[t] ?? people) : people;
     const slots = slotsFor(treat), byId = Object.fromEntries(recipes.map(r => [r.id, r]));
@@ -180,7 +212,7 @@ export function createPlanner({ recipes, ing, seed = 0 }) {
     if (Object.keys(fixed).length < slots.length)
       return plan(people, treat, kcal, { ...opts, fixed: Object.fromEntries(best.chosen.map(c => [slotKey(c.slot), c.r.id])) });
     size = best.size;
-    return { people, treat, target: kcal, cheap, stock, eaters, quality, saved: best.saved, size, kcal: Math.round(dayKcal(best.chosen) * size), total: best.total, onSale, portions: best.portions, need: best.need,
+    return { people, treat, target: kcal, cheap, stock, eaters, needs, quality, saved: best.saved, size, kcal: Math.round(dayKcal(best.chosen) * size), total: best.total, onSale, portions: best.portions, need: best.need,
       cook: Object.fromEntries(best.chosen.map(c => [c.r.id, c.portions])),
       pick: Object.fromEntries(best.chosen.map(c => [c.r.id, c.lines])), days, fixed,
       slots: Object.fromEntries(best.chosen.map(c => [c.r.id, slotKey(c.slot)])),
@@ -197,11 +229,12 @@ export function createPlanner({ recipes, ing, seed = 0 }) {
     const portions = portionsOf(meal.slot), [lo, hi] = KCAL[meal.slot.type];
     const inWeek = new Set(p.meals.map(m => m.id)), all = Object.fromEntries(p.meals.map(m => [m.key, m.id]));
     const out = [];
+    needs = [];
     for (const r of recipes) {
       if (inWeek.has(r.id) || !fits(r, meal.slot)) continue;
       const c = evaluate(r, {}, portions, p.size);
       if (!c || c.kcal < lo || c.kcal > hi) continue;
-      const q = plan(p.people, p.treat, p.target, { cheap: p.cheap, stock: p.stock, eaters: p.eaters, fixed: { ...all, [meal.key]: r.id } });
+      const q = plan(p.people, p.treat, p.target, { cheap: p.cheap, stock: p.stock, eaters: p.eaters, needs: p.needs, fixed: { ...all, [meal.key]: r.id } });
       if (!q) continue;
       const kcal = q.meals.find(m => m.id === r.id) && c.kcal * q.size;
       out.push({ id: r.id, delta: q.total - p.total, total: q.total, kcal: Math.round(kcal), family: c.protein ? ing[c.protein].pg : 'veg', quality: c.quality });

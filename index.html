@@ -129,6 +129,23 @@ h1 em{font-style:normal;color:var(--sale)}
 .kind[aria-pressed="true"]{background:var(--tag);color:var(--tag-ink);border-color:var(--tag)}
 .day.treat{border-color:var(--tag);box-shadow:inset 4px 0 0 var(--tag)}
 .dry{font-size:12px;color:var(--muted)}
+.need{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.need b{font-size:14px}
+.need small{font-size:12px;color:var(--muted)}
+.need[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.need[aria-pressed="true"] small{color:inherit;opacity:.8}
+.need[aria-pressed="true"] b::before{content:"✓ "}
+.needs{background:var(--card);border-radius:12px;padding:12px;margin:0 0 12px;display:flex;flex-direction:column;gap:6px}
+.needs>b{font-size:14px}
+.needs p{margin:0}
+.needs ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.needs li{display:flex;gap:8px}
+.needs li>span:first-child{font-weight:700;width:12px;flex:none;text-align:center}
+.needs li.short>span:first-child{color:var(--sale)}
+.needs small{color:var(--muted);font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chip.need-good{background:var(--ink);color:var(--paper)}
+.chip.need-bad{background:transparent;color:var(--sale);box-shadow:inset 0 0 0 1px var(--sale)}
 .weekhint{margin:0 0 10px;font-size:13px;color:var(--muted)}
 .export{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px;margin:0 0 12px}
 .export b{font-size:14px;flex-basis:100%}
@@ -311,6 +328,7 @@ footer p{margin:0}
 
 <script type="module">
 import { createPlanner, glutenFree, cover as coverDef } from './planner.js';
+import { NUT, NEEDS, needRules } from './nutrients.js';
 const $ = s => document.querySelector(s);
 const view = $('#view');
 const LONGDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -333,6 +351,15 @@ function eaters(){
 const eatersSig = e => e ? `A${e.map(x => MEALTYPES.map(t => x[t]).join(',')).join('/')}|` : '';
 const parseEaters = seg => seg.slice(1).split('/').map(x => { const v = x.split(',').map(Number); return Object.fromEntries(MEALTYPES.map((t, i) => [t, v[i]])); });
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+// ---- special needs per person (high cholesterol, vitamin D...). Saved only in this browser, and
+// never part of what's shared, exported or copied.
+const cleanNeeds = n => Array.isArray(n) ? Object.keys(NEEDS).filter(k => n.includes(k)) : [];
+const anyNeeds = () => state.members.some(m => m.needs?.length);
+// Which meals of the planned week a person eats at home, and what the planner should aim for.
+const needRows = () => state.members.map((m, i) => ({ i, n: cleanNeeds(m.needs), k: m.kcal,
+  at: Array.from({ length: 7 }, (_, d) => MEALTYPES.map(t => state.types[t] && !isAway(m, t, weekdayOf(d)) ? 1 : 0).join('')).join('') })).filter(r => r.n.length);
+const needSpec = () => anyNeeds() ? needRules(needRows(), AVG()) : undefined;
+const needSig = () => anyNeeds() ? `K${JSON.stringify(needRows())}|` : '';
 function awaySummary(m){
   const parts = MEALTYPES.filter(t => m.away?.[t]?.length).map(t => { const ws = m.away[t];
     const days = ws.length === 7 ? 'every day' : ws.length === 5 && [1,2,3,4,5].every(w => ws.includes(w)) ? 'Mon–Fri'
@@ -369,7 +396,7 @@ function save(){
 }
 function load(){
   try{ const p = JSON.parse(localStorage.getItem('ugeplan:prefs')||'null');
-    if (p){ if (Array.isArray(p.members) && p.members.length) state.members = p.members.slice(0, 10).map(m => ({ name: String(m.name || '').slice(0, 24), kcal: clampK(+m.kcal), away: cleanAway(m.away) }));
+    if (p){ if (Array.isArray(p.members) && p.members.length) state.members = p.members.slice(0, 10).map(m => ({ name: String(m.name || '').slice(0, 24), kcal: clampK(+m.kcal), away: cleanAway(m.away), needs: cleanNeeds(m.needs) }));
       else if (p.people) state.members = Array.from({ length: Math.min(10, p.people) }, () => ({ name: '', kcal: clampK(+p.kcal || 2000) }));
       if (p.types) state.types = { ...state.types, ...p.types }; if (p.tab) state.tab = p.tab; if (p.have) state.have = p.have; if (typeof p.cheap === 'boolean') state.cheap = p.cheap; if (typeof p.gf === 'boolean') state.gf = p.gf; if (typeof p.netto === 'boolean') state.netto = p.netto; if (Array.isArray(p.staples)) state.staples = p.staples; if (Number.isInteger(p.shopDay) && p.shopDay >= 0 && p.shopDay < 7) state.shopDay = p.shopDay; if (p.early && typeof p.early === 'object') state.early = p.early; if (Array.isArray(p.treatW) && p.treatW.length === 7) state.treatW = p.treatW; } }catch(e){}
   state.got = {}; state.picks = {}; state.weeks = {}; state.usedUp = {}; state.extras = null;
@@ -397,10 +424,10 @@ const treatPattern = () => Array.from({ length: 7 }, (_, d) => !!state.treatW[(s
 // days, the two switches) are saved in this browser for the rest of the offer week, so coming back
 // shows the same days even if prices have moved since; only the shop is re-priced. Meals the
 // visitor swapped in (picks) also stay when the settings change, and the week re-plans around them.
-const settings = () => `${PEOPLE()}|${Math.round(AVG())}|${state.cheap}|${state.gf}|${offsetDays(DATA)}|${NETTO_ON() ? 'N|' : ''}${eatersSig(eaters())}${treatPattern().join()}`;
+const settings = () => `${PEOPLE()}|${Math.round(AVG())}|${state.cheap}|${state.gf}|${offsetDays(DATA)}|${NETTO_ON() ? 'N|' : ''}${eatersSig(eaters())}${needSig()}${treatPattern().join()}`;
 // Weeks saved before the shopping day existed (Sunday start) are keyed without it.
 const oldSig = () => `${PEOPLE()}|${Math.round(AVG())}|${state.cheap}|${state.gf}|${treatPattern().join()}`;
-const fixedMeals = () => ({ ...(state.weeks[settings()] || (offsetDays(DATA) === 0 && state.weeks[oldSig()]) || {}), ...state.picks });
+const fixedMeals = () => ({ ...(state.weeks[settings()] || (offsetDays(DATA) === 0 && !anyNeeds() && state.weeks[oldSig()]) || {}), ...state.picks });
 const assignment = p => Object.fromEntries(Object.entries(p.slots).map(([id, k]) => [k, id]));
 function remember(sig, meals){
   delete state.weeks[sig]; state.weeks[sig] = meals;
@@ -432,8 +459,9 @@ function carryOver(){
     const [sig, meals] = last, parts = sig.split('|'), gf = parts[3] === 'true';
     const pattern = parts[parts.length - 1].split(',').map(x => x === 'true');
     const src = source(PREV, parts.includes('N') && NETTO_READY(PREV), gf);
-    const aSeg = parts.find(x => x.startsWith('A'));
-    const P = createPlanner({ recipes: src.recipes, ing: src.ing, seed: PREV.seed }).plan(+parts[0], pattern, +parts[1], { cheap: parts[2] === 'true', fixed: meals, eaters: aSeg ? parseEaters(aSeg) : undefined });
+    const aSeg = parts.find(x => x.startsWith('A')), kSeg = parts.find(x => x.startsWith('K'));
+    const P = createPlanner({ recipes: src.recipes, ing: src.ing, seed: PREV.seed, nut: NUT }).plan(+parts[0], pattern, +parts[1], { cheap: parts[2] === 'true', fixed: meals, eaters: aSeg ? parseEaters(aSeg) : undefined,
+      needs: kSeg ? needRules(JSON.parse(kSeg.slice(1)), +parts[1]) : undefined });
     if (!P) return CARRY;
     const got = JSON.parse(localStorage.getItem(id + ':got') || '{}') || {}, ticked = Object.values(got).some(Boolean);
     for (const [k, need] of Object.entries(P.need)) {
@@ -452,7 +480,7 @@ function carryOver(){
 const STOCK = () => { const c = carryOver(), st = {}; for (const k in c) if (!state.usedUp[k]) st[k] = c[k].g; return st; };
 
 function plan(){
-  const stock = STOCK(), sig = settings(), run = fixed => PLANNER.plan(PEOPLE(), treatPattern(), Math.round(AVG()), { cheap: state.cheap, fixed, stock, eaters: eaters() });
+  const stock = STOCK(), sig = settings(), run = fixed => PLANNER.plan(PEOPLE(), treatPattern(), Math.round(AVG()), { cheap: state.cheap, fixed, stock, eaters: eaters(), needs: needSpec() });
   let fixed = fixedMeals(), key = sig + JSON.stringify(fixed) + JSON.stringify(stock);
   if (key !== PLAN_KEY) {
     PLAN = run(fixed);
@@ -615,6 +643,48 @@ function shopping(){
 }
 
 // ---- views
+// ---- how the week does on each person's needs
+const portionNut = (id, n) => { const m = MEALS[id]; return ingOf(id).reduce((s, [k, g]) => s + (NUT[k]?.[n] || 0) * g / 100, 0) / m.base * SCALE; };
+const NEED_TEXT = {
+  sat: (v, g, q) => `Saturated fat: ${num1(v * 9 / (q.kcal / q.days) * 100)}% of calories (at most 10%)`,
+  fibre: (v, g) => `Fibre: ${num(v)} g a day (at least ${num(g)} g)`,
+  fish: (v, g) => `Fish: ${num(Math.round(v * 7 / 10) * 10)} g a week (at least ${num(g * 7)} g)`,
+  egg: (v, g) => `Eggs: about ${num(v * 7 / 56)} a week (at most ${num(g * 7 / 56)})`,
+  vitd: (v, g) => `Vitamin D: ${num1(v)} µg a day (aim for ${num(g)} µg)`,
+  salt: (v, g) => `Salt: ${num1(v)} g a day (at most ${num(g)} g)`,
+  iron: (v, g) => `Iron: ${num1(v)} mg a day (aim for ${num(g)} mg)`,
+  calcium: (v, g) => `Calcium: ${num(Math.round(v / 10) * 10)} mg a day (aim for ${num(g)} mg)`,
+};
+const num1 = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
+function needStats(){
+  const rows = needRows();
+  return (needSpec() || []).map(q => {
+    let sum = 0;
+    plan().days.forEach((d, i) => MEALTYPES.forEach(t => { const id = d[SLOT[t]]; if (id && q.home(i, t)) sum += portionNut(id, q.n) * q.scale; }));
+    return { ...q, person: rows[q.who].i, got: sum, ok: q.max ? sum <= q.goal * 1.02 : sum >= q.goal * 0.95 };
+  });
+}
+function needsHtml(){
+  if (!anyNeeds()) return '';
+  const st = needStats(), seen = new Set(), vitd = state.members.some(m => m.needs?.includes('vitd'));
+  const line = q => { const id = q.person + q.n; if (seen.has(id)) return ''; seen.add(id);
+    return `<li class="${q.ok ? 'ok' : 'short'}"><span aria-hidden="true">${q.ok ? '✓' : '!'}</span>${NEED_TEXT[q.n](q.got / q.days, q.goal / q.days, q)}${q.ok ? '' : `<span class="sr">, ${q.max ? 'over' : 'short'}</span>`}</li>`; };
+  return `<div class="needs"><b>Special needs this week</b>${needRows().map(r => `<div>${PEOPLE() > 1 ? `<p class="sub">${nameOf(r.i)}</p>` : ''}<ul>${st.filter(q => q.person === r.i).map(line).join('')}</ul></div>`).join('')}
+    <small>Average for the week, estimated from typical food values.${needRows().some(r => r.at.includes('0')) ? ' Meals not in the plan are assumed to be similar.' : ''}${vitd ? ' Food alone rarely covers vitamin D in winter: the Danish Health Authority recommends a supplement of 5–10 µg a day from October to April.' : ''}</small></div>`;
+}
+// Chips on a recipe: what it does for the needs in this household.
+function needChips(m){
+  if (!anyNeeds()) return '';
+  const has = k => state.members.some(x => x.needs?.includes(k)), v = n => portionNut(m.id, n), kc = per(m.id).kcal, out = [];
+  if (has('vitd') && v('vitd') >= 3) out.push(['good', 'Vitamin D']);
+  if (has('chol') && v('sat') * 9 / kc > 0.13) out.push(['bad', 'High in saturated fat']);
+  if (has('salt') && v('salt') > 6 * kc / 2000 * 1.4) out.push(['bad', 'Salty']);
+  if (has('iron') && v('iron') >= 5) out.push(['good', 'Iron']);
+  if (has('calcium') && v('calcium') >= 320) out.push(['good', 'Calcium']);
+  if ((has('fibre') || has('chol')) && v('fibre') >= 12) out.push(['good', 'High fibre']);
+  return out.map(([c, t]) => `<span class="chip need-${c}">${t}</span>`).join('');
+}
+
 function weekView(){
   const keys = Object.keys(TYPES).filter(t => state.types[t]);
   if (!keys.length) return `<p class="empty">Pick at least one of breakfast, lunch or dinner above.</p>`;
@@ -626,6 +696,7 @@ function weekView(){
     <small id="exMsg" aria-live="polite">Share sends every recipe, with amounts for your household, to Notes, Messages or mail. The calendar puts each meal on its day.</small></div>
   <p class="weekhint">Your week: <b>${d2(a)} – ${d2(z)}</b>, shopping ${LONGDAYS[state.shopDay]}. Tap <b>Healthy</b> on a day to make it a treat day with comfort-food classics instead, or <b>swap</b> to pick another meal. ${treats ? `${treats} treat day${treats > 1 ? 's' : ''} this week.` : ''}
     ${picks ? `${picks} meal${picks > 1 ? 's' : ''} picked by you. <button class="mini" id="resetPicks">Go back to the suggested week</button>` : ''}</p>
+  ${needsHtml()}
   <div class="days">${plan().days.map((d, i) => {
     const dt = dayDate(i), kcal = keys.reduce((s, t) => s + (d[SLOT[t]] ? per(d[SLOT[t]]).kcal : 0), 0), w = dt.getUTCDay();
     const iso = dt.toISOString().slice(0, 10), now = TODAY(), when = iso === now ? ' today' : iso < now ? ' past' : '';
@@ -811,7 +882,7 @@ function mealCard(m){
   return `<article class="meal" id="m-${m.id}">
     <button class="meal-top" data-toggle="${m.id}" aria-expanded="${open}" aria-controls="b-${m.id}">
       <div><h3>${m.name}</h3><div class="dk">${m.dk}</div>
-        <div class="chips"><span class="chip when">${days} ${word}</span>${m.kind === 'treat' ? '<span class="chip treat">Treat</span>' : ''}<span class="chip hot">${s.onSale} on offer</span>${m.tags.map(t=>`<span class="chip">${t}</span>`).join('')}<span class="chip">${m.time}</span></div></div>
+        <div class="chips"><span class="chip when">${days} ${word}</span>${m.kind === 'treat' ? '<span class="chip treat">Treat</span>' : ''}<span class="chip hot">${s.onSale} on offer</span>${needChips(m)}${m.tags.map(t=>`<span class="chip">${t}</span>`).join('')}<span class="chip">${m.time}</span></div></div>
       <div class="kcal"><b class="num">${s.kcal}</b><span>kcal / portion</span><span class="pr num">${s.p} g protein</span></div>
     </button>
     <div class="meal-body" id="b-${m.id}" ${open?'':'hidden'}>
@@ -951,9 +1022,10 @@ function kcalNote(){
   return `Portions sized for ${state.members.map((m, j) => `${nameOf(j)} ${num(m.kcal)}`).join(', ')} kcal a day on average; some days a little more, some less.`;
 }
 let MEMBERS_SIG = '';
-const AWAY_OPEN = {};
+const AWAY_OPEN = {}, NEED_OPEN = {};
+const needSummary = m => m.needs?.length ? m.needs.map(k => NEEDS[k].label[0].toLowerCase() + NEEDS[k].label.slice(1)).join(' · ') : 'no special needs';
 function renderMembers(){
-  const sig = JSON.stringify([state.members.map(m => [m.kcal, m.away]), AWAY_OPEN]);
+  const sig = JSON.stringify([state.members.map(m => [m.kcal, m.away, m.needs]), AWAY_OPEN, NEED_OPEN]);
   if (sig === MEMBERS_SIG && $('#members').children.length === PEOPLE()) return;
   const focused = document.activeElement && document.activeElement.id;
   MEMBERS_SIG = sig;
@@ -964,7 +1036,11 @@ function renderMembers(){
     <div class="awayline"><button class="mini" data-awayopen="${i}" aria-expanded="${!!AWAY_OPEN[i]}" aria-controls="aw-${i}">${awaySummary(m)} · change</button></div>
     ${AWAY_OPEN[i] ? `<div class="away" id="aw-${i}" role="group" aria-label="When ${nameOf(i)} eats at home"><p>Tap the days ${nameOf(i)} eats out.</p>
       ${MEALTYPES.map(t => `<div class="arow"><span>${TYPES[t]}</span>${WEEK_ORDER.map(w => `<button data-away="${i}|${t}|${w}" aria-pressed="${isAway(m, t, w)}" aria-label="${TYPES[t]} ${LONGDAYS[w]}: ${isAway(m, t, w) ? 'out' : 'at home'}">${DAYS[w]}</button>`).join('')}</div>`).join('')}
-      <div class="apreset"><button class="mini" data-lunchout="${i}">Lunch out Mon–Fri</button><button class="mini" data-allhome="${i}">Every meal at home</button></div></div>` : ''}`).join('');
+      <div class="apreset"><button class="mini" data-lunchout="${i}">Lunch out Mon–Fri</button><button class="mini" data-allhome="${i}">Every meal at home</button></div></div>` : ''}
+    <div class="awayline"><button class="mini" data-needopen="${i}" aria-expanded="${!!NEED_OPEN[i]}" aria-controls="nd-${i}">${needSummary(m)} · change</button></div>
+    ${NEED_OPEN[i] ? `<div class="away" id="nd-${i}" role="group" aria-label="Special needs for ${nameOf(i)}"><p>Tap what the meals should take into account for ${nameOf(i)}.</p>
+      ${Object.entries(NEEDS).map(([k, x]) => `<button class="need" data-needset="${i}|${k}" aria-pressed="${!!m.needs?.includes(k)}"><b>${x.label}</b><small>${x.hint}</small></button>`).join('')}
+      <p>Saved only on this device. It helps you pick food; it doesn't replace advice from your doctor.</p></div>` : ''}`).join('');
   $('#addPerson').disabled = PEOPLE() >= 10;
   if (focused && document.getElementById(focused)) document.getElementById(focused).focus();
 }
@@ -1027,7 +1103,7 @@ function setMode(){
   for (const k of Object.keys(MEALS)) delete MEALS[k];
   src.recipes.forEach(m => MEALS[m.id] = m);
   ING = src.ing;
-  PLANNER = PLANNERS[mode] ||= createPlanner({ recipes: src.recipes, ing: src.ing, seed: DATA.seed });
+  PLANNER = PLANNERS[mode] ||= createPlanner({ recipes: src.recipes, ing: src.ing, seed: DATA.seed, nut: NUT });
   PLAN_KEY = null;
 }
 
@@ -1069,12 +1145,18 @@ members.addEventListener('click', e => {
   if (aw){ const [i, t, w] = aw.dataset.away.split('|'), m = state.members[+i]; m.away = cleanAway(m.away);
     m.away[t] = isAway(m, t, +w) ? m.away[t].filter(x => x !== +w) : [...m.away[t], +w];
     save(); render(); const again = document.querySelector(`[data-away="${aw.dataset.away}"]`); if (again) again.focus(); return; }
+  const no = e.target.closest('[data-needopen]');
+  if (no){ const i = +no.dataset.needopen; NEED_OPEN[i] = !NEED_OPEN[i]; render(); return; }
+  const ns = e.target.closest('[data-needset]');
+  if (ns){ const [i, k] = ns.dataset.needset.split('|'), m = state.members[+i], had = cleanNeeds(m.needs);
+    m.needs = cleanNeeds(had.includes(k) ? had.filter(x => x !== k) : [...had, k]);
+    save(); render(); const again = document.querySelector(`[data-needset="${ns.dataset.needset}"]`); if (again) again.focus(); return; }
   const lo = e.target.closest('[data-lunchout]');
   if (lo){ const m = state.members[+lo.dataset.lunchout]; m.away = { ...cleanAway(m.away), lunch: [1, 2, 3, 4, 5] }; save(); render(); return; }
   const ah = e.target.closest('[data-allhome]');
   if (ah){ state.members[+ah.dataset.allhome].away = cleanAway(); save(); render(); return; }
   const del = e.target.closest('[data-del]');
-  if (del && PEOPLE() > 1){ for (const k in AWAY_OPEN) delete AWAY_OPEN[k]; state.members.splice(+del.dataset.del, 1); save(); render(); $('#addPerson').focus(); }
+  if (del && PEOPLE() > 1){ for (const k in AWAY_OPEN) delete AWAY_OPEN[k]; for (const k in NEED_OPEN) delete NEED_OPEN[k]; state.members.splice(+del.dataset.del, 1); save(); render(); $('#addPerson').focus(); }
 });
 members.addEventListener('change', e => { const i = e.target.dataset.kcal; if (i !== undefined && DATA){ state.members[+i].kcal = clampK(+e.target.value); save(); render(); } });
 members.addEventListener('input', e => { const i = e.target.dataset.name; if (i !== undefined){ state.members[+i].name = e.target.value.slice(0, 24); save(); }});
