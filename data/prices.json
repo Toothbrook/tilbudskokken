@@ -1,9 +1,9 @@
 {
- "week": 52,
+ "week": 53,
  "catalogueProducts": 0,
  "additiveCheck": {
   "checked": 0,
-  "failed": 26,
+  "failed": 22,
   "probe": null,
   "flagged": 0
  },
@@ -24,19 +24,19 @@
   "taertedej": [],
   "bulgur": [],
   "brunsauce": [],
-  "medister": [
-   "unknown · Medister 400 g 25 kr"
-  ],
+  "medister": [],
   "bacon": [
-   "unknown · Bacon i skiver 300 g 20 kr"
+   "unknown · Sliced bacon 300 g 20 kr"
   ],
   "polser": [],
   "leverpostej": [],
   "skinke": [
-   "unknown · Røget juleskinke 1 kg 49.9 kr"
+   "unknown · Ibérico-skinke 60 g 35 kr"
   ],
   "rogetfisk": [
-   "unknown · Koldrøget laks 180 g 30 kr"
+   "unknown · Røget ørred 500 g 99 kr",
+   "unknown · Varmrøget ørredside 450 g 99 kr",
+   "unknown · Røget norsk laks 140 g 45 kr"
   ],
   "makreltomat": [],
   "revetost": [],
@@ -61,137 +61,142 @@
  "chains": {
   "365": {
    "label": "365discount",
-   "offers": 135,
-   "matched": 19,
+   "offers": 152,
+   "matched": 16,
    "people2": {
-    "rema": 561.96,
-    "with": 552.91,
+    "rema": 721,
+    "with": 707,
     "items": [
-     "aeble: 365 Coop æbleskiver 1× 8 kr",
-     "smor: 365 Coop smør eller smørbar 1× 4.95 kr",
-     "peber: 365 Rød peber 2× 6 kr",
-     "ost: 365 Klovborg eller cheasy skiveost* 1× 22 kr"
+     "kartofler: 365 Änglamark økologiske danske kartofler\n 1× 12 kr",
+     "salat: 365 Mini romainesalat\n 1× 12 kr"
     ]
    },
    "people4": {
-    "rema": 928.97,
-    "with": 916.92,
+    "rema": 1157,
+    "with": 1152,
     "items": [
-     "ost: 365 Klovborg eller cheasy skiveost* 1× 22 kr",
-     "aeble: 365 Coop æbleskiver 1× 8 kr",
-     "smor: 365 Coop smør eller smørbar 1× 4.95 kr"
+     "salat: 365 Mini romainesalat\n 1× 12 kr"
     ]
    }
   },
   "netto": {
    "label": "Netto",
-   "offers": 113,
+   "offers": 199,
    "matched": 12,
    "people2": {
-    "rema": 561.96,
-    "with": 602.01,
+    "rema": 721,
+    "with": 758,
     "items": [
-     "kartofler: netto Danske kartofler 2× 6 kr",
-     "hkgris: netto Dansk medister eller hakket grisekød 8-12% 1× 10 kr",
-     "citrus: netto Clementiner 1× 6 kr"
+     "aeg: netto Dava danske frilandsæg 1× 22 kr"
     ]
    },
    "people4": {
-    "rema": 928.97,
-    "with": 879.02,
+    "rema": 1157,
+    "with": 1282,
     "items": [
-     "kartofler: netto Danske kartofler 4× 6 kr",
-     "hkgris: netto Dansk medister eller hakket grisekød 8-12% 2× 10 kr"
+     "aeg: netto Dava danske frilandsæg 2× 22 kr"
     ]
    }
   },
   "superbrugsen": {
    "label": "SuperBrugsen",
-   "offers": 246,
-   "matched": 17,
+   "offers": 204,
+   "matched": 18,
    "people2": {
-    "rema": 561.96,
-    "with": 555.96,
-    "items": []
+    "rema": 721,
+    "with": 683,
+    "items": [
+     "salat: superbrugsen K-salat bearnaisesauce 2× 10 kr",
+     "kartofler: superbrugsen Coop kartofler 1× 12 kr",
+     "ost: superbrugsen Mammen skiveost 2× 15 kr",
+     "hkokse: superbrugsen Coop hakket oksekød 14-18%, stegeflæsk eller koteletter 1× 35 kr"
+    ]
    },
    "people4": {
-    "rema": 928.97,
-    "with": 928.97,
-    "items": []
+    "rema": 1157,
+    "with": 1150,
+    "items": [
+     "salat: superbrugsen K-salat bearnaisesauce 1× 10 kr"
+    ]
    }
   },
   "lidl": {
    "label": "Lidl",
-   "offers": 440,
-   "matched": 36,
+   "offers": 503,
+   "matched": 35,
    "people2": {
-    "rema": 561.96,
-    "with": 488.66,
+    "rema": 721,
+    "with": 667.55,
     "items": [
-     "salat: lidl Freshona helbladet spinat 1× 8.95 kr",
-     "kartofler: lidl Danske kartofler 2× 5 kr",
-     "broccoli: lidl Freshona broccoli- eller blomkålsris 1× 9.95 kr",
-     "aeg: lidl Dava skrabeæg 1× 8 kr",
-     "ost: lidl Milbona hvid ost i blok 1× 13.95 kr",
-     "skyr: lidl Madværket skyr naturel 1× 19.95 kr",
-     "tomat: lidl Stilktomater 2× 10 kr",
-     "havregryn: lidl Madværket grov- eller finvalsede havregryn 1× 7.95 kr",
-     "yoghurt: lidl Madværket yoghurt naturel 1× 9.95 kr"
+     "salat: lidl Freshona helbladet spinat 2× 8.95 kr",
+     "broccoli: lidl Freshona broccoli, blomkål eller rosenkål 1× 14.95 kr",
+     "hkgris: lidl Madværket hakket grisekød 1× 24.95 kr",
+     "ost: lidl Madværket danbo eller samsø skiveost 1× 22.95 kr",
+     "skyr: lidl Madværket skyr naturel 3× 19.95 kr",
+     "havregryn: lidl Madværket grov- eller finvalsede havregryn 1× 7.95 kr"
     ]
    },
    "people4": {
-    "rema": 928.97,
-    "with": 772.32,
+    "rema": 1157,
+    "with": 1049.3,
     "items": [
      "salat: lidl Freshona helbladet spinat 2× 8.95 kr",
-     "kartofler: lidl Danske kartofler 3× 5 kr",
-     "aeg: lidl Dava skrabeæg 2× 8 kr",
-     "ost: lidl Milbona hvid ost i blok 2× 13.95 kr",
+     "ost: lidl Madværket danbo eller samsø 1× 39.95 kr",
      "broccoli: lidl Freshona broccoli, blomkål eller rosenkål 1× 14.95 kr",
+     "hkgris: lidl Madværket hakket grisekød 1× 37.95 kr",
      "skyr: lidl Madværket skyr naturel 1× 19.95 kr",
-     "tomat: lidl Stilktomater 5× 10 kr",
      "havregryn: lidl Madværket grov- eller finvalsede havregryn 2× 7.95 kr",
      "yoghurt: lidl Madværket yoghurt naturel 6× 9.95 kr"
     ]
    }
   },
-  "all": {
-   "label": "All of them",
-   "offers": 934,
-   "matched": 43,
+  "foetex": {
+   "label": "Føtex",
+   "offers": 804,
+   "matched": 21,
    "people2": {
-    "rema": 561.96,
-    "with": 478.61,
+    "rema": 721,
+    "with": 821,
     "items": [
-     "salat: lidl Freshona helbladet spinat 1× 8.95 kr",
-     "kartofler: lidl Danske kartofler 2× 5 kr",
-     "aeble: 365 Coop æbleskiver 1× 8 kr",
-     "smor: 365 Coop smør eller smørbar 1× 4.95 kr",
-     "broccoli: lidl Freshona broccoli- eller blomkålsris 1× 9.95 kr",
-     "aeg: lidl Dava skrabeæg 1× 8 kr",
-     "ost: lidl Milbona hvid ost i blok 1× 13.95 kr",
-     "hkgris: netto Dansk medister eller hakket grisekød 8-12% 1× 10 kr",
-     "peber: 365 Rød peber 1× 6 kr",
-     "skyr: lidl Madværket skyr naturel 1× 19.95 kr",
-     "tomat: lidl Stilktomater 2× 10 kr",
-     "havregryn: lidl Madværket grov- eller finvalsede havregryn 1× 7.95 kr",
-     "yoghurt: lidl Madværket yoghurt naturel 1× 9.95 kr",
-     "citrus: netto Clementiner 1× 6 kr"
+     "ost: foetex Cheese makers treasures skiveost 2× 16 kr",
+     "laks: foetex Laks med røræg og asparges 1× 35 kr"
     ]
    },
    "people4": {
-    "rema": 928.97,
-    "with": 760.27,
+    "rema": 1157,
+    "with": 1189,
     "items": [
+     "ost: foetex Cheese makers treasures skiveost 4× 16 kr"
+    ]
+   }
+  },
+  "all": {
+   "label": "All of them",
+   "offers": 1862,
+   "matched": 46,
+   "people2": {
+    "rema": 721,
+    "with": 636.45,
+    "items": [
+     "salat: lidl Freshona helbladet spinat 1× 8.95 kr",
+     "broccoli: lidl Freshona broccoli- eller grøntsagsblanding 1× 16.95 kr",
+     "kyllingebryst: lidl Madværket kyllingeinderfilet 1× 29.95 kr",
+     "hkgris: lidl Madværket hakket grisekød 1× 24.95 kr",
+     "ost: lidl Milbona hvid ost i blok 1× 13.95 kr",
+     "yoghurt: lidl Milbona yoghurt naturel 5× 5.95 kr",
+     "havregryn: lidl Madværket grov- eller finvalsede havregryn 1× 7.95 kr"
+    ]
+   },
+   "people4": {
+    "rema": 1157,
+    "with": 1069.25,
+    "items": [
+     "ost: lidl Milbona hvid ost i blok 3× 13.95 kr",
      "salat: lidl Freshona helbladet spinat 2× 8.95 kr",
-     "kartofler: lidl Danske kartofler 3× 5 kr",
-     "smor: 365 Coop smør eller smørbar 1× 4.95 kr",
-     "aeg: lidl Dava skrabeæg 2× 8 kr",
-     "ost: lidl Milbona hvid ost i blok 2× 13.95 kr",
-     "hkgris: netto Dansk medister eller hakket grisekød 8-12% 2× 10 kr",
-     "broccoli: lidl Freshona broccoli, blomkål eller rosenkål 1× 14.95 kr",
+     "hkgris: lidl Madværket hakket grisekød 1× 37.95 kr",
+     "aeg: netto Dava danske frilandsæg 2× 22 kr",
+     "kartofler: 365 Änglamark økologiske danske kartofler\n 3× 12 kr",
      "skyr: lidl Madværket skyr naturel 1× 19.95 kr",
-     "tomat: lidl Stilktomater 5× 10 kr",
      "havregryn: lidl Madværket grov- eller finvalsede havregryn 2× 7.95 kr",
      "yoghurt: lidl Madværket yoghurt naturel 6× 9.95 kr"
     ]
@@ -201,135 +206,126 @@
  "chainMatches": {
   "365": {
    "hkokse": [
-    "Coop hakket oksekød 14-18% 400 g 35 kr"
+    "Coop hakket oksekød 8-12%, xtra! kyllingebryst eller -inderfilet 400 g 39 kr"
    ],
-   "hkblanding": [
-    "Hakket gris & kalv 4-7% eller 8-12% 400 g 20 kr"
+   "salat": [
+    "Mini romainesalat\n 1 stk 12 kr",
+    "Samsø agurkesalat 320 g 18 kr"
    ],
-   "log": [
-    "Danske løg fra månsson  1 kg 8 kr"
+   "tomat": [
+    "Coop cherrytomater på stilk 500 g 20 kr"
    ],
-   "peber": [
-    "Rød peber 1 stk 6 kr"
-   ],
-   "aeg": [
-    "Coop skrabeæg 8 stk 19 kr"
-   ],
-   "maelk": [
-    "Arla24 sødmælk\n 1 stk 4.95 kr"
+   "agurk": [
+    "Samsø agurkesalat 320 g 18 kr"
    ],
    "kartofler": [
-    "Danske alexandra kartofler fra storøhage 700 g 12 kr"
+    "Änglamark økologiske danske kartofler\n 1 kg 12 kr"
    ],
    "aeble": [
-    "Coop æbleskiver 560 g 8 kr"
-   ],
-   "smor": [
-    "Coop smør eller smørbar 200 g 4.95 kr"
-   ],
-   "flaeskesteg": [
-    "Coop ovnklar flæskesteg  1 stk 8.95 kr"
+    "Coop økologiske æbler 1 kg 16 kr"
    ],
    "kyllingebryst": [
-    "Rose kyllingebrystfilet eller -hele lår 1 kg 75 kr"
-   ],
-   "kyllingelaar": [
-    "Rose kyllingebrystfilet eller -hele lår 1 kg 75 kr"
+    "Coop hakket oksekød 8-12%, xtra! kyllingebryst eller -inderfilet 400 g 39 kr"
    ],
    "moerbrad": [
-    "Coop røget                              hamburgerryg eller mørbrad af gris 1 kg 89 kr"
+    "Coop oksemørbrad                         uden bimørbrad* 1 stk 79.95 kr",
+    "Coop mørbrad af gris* \n 1,9 kg 139 kr"
    ],
    "cremefraiche": [
-    "Thise økologisk creme fraiche eller fraiche* 400 g 16 kr"
+    "Coop creme fraiche eller fraiche 500 g 10 kr"
    ],
    "ost": [
-    "Castello dessertost 125 g 20 kr",
-    "Klovborg eller cheasy skiveost* 200 g 22 kr",
-    "Mammen guldost 850 g 69 kr"
+    "Thise økologisk skiveost 180 g 26 kr",
+    "Coop skæreost eller mammen guldost 495 g 49 kr"
    ],
    "laks": [
-    "Irma halehængt laks* 450 g 99 kr"
+    "Glyngøre fersk laksefilet* 600 g 89 kr"
+   ],
+   "hvidfisk": [
+    "Glyngøre torskefilet* 225 g 49 kr"
    ],
    "rejer": [
-    "Royal greenland kutterrejer 80 g 10 kr",
-    "Coop varmrøget-, røget-, gravad laks eller rejer 100 g 25 kr"
+    "Coop torpedo rejer eller xl rejer 150 g 20 kr",
+    "Irma vannamei rejer 170 g 35 kr"
    ],
-   "helkylling": [
-    "Xtra! hel kylling 1,45 kg 49 kr"
+   "banan": [
+    "Änglamark økologiske bananer 1,3 kg 25 kr"
    ],
-   "sukker": [
-    "Xtra! sukker 1 kg 4.95 kr"
+   "mozzarella": [
+    "Coop mini mozzarella 125 g 10 kr"
+   ],
+   "honning": [
+    "Honningmelon 1 stk 18 kr"
    ]
   },
   "superbrugsen": {
-   "hkblanding": [
-    "Coop hakket grisekød 8-12% eller hakket gris & kalv 8-12% 700 g 39 kr"
+   "hkokse": [
+    "Coop hakket oksekød 14-18%, stegeflæsk eller koteletter 400 g 35 kr"
    ],
-   "gulerod": [
-    "Änglamark økologiske gulerødder fra gl. estrup 750 g 15 kr"
+   "salat": [
+    "K-salat bearnaisesauce 325 g 10 kr"
    ],
-   "agurk": [
-    "Änglamark økologisk agurk 1 stk 9 kr"
-   ],
-   "maelk": [
-    "Arla24 sødmælk\n 1 stk 8.95 kr"
+   "aeg": [
+    "Pasteuriserede æg 150 g 15 kr"
    ],
    "kartofler": [
-    "Coop kartofler på glas 425 g 10 kr",
-    "Irma aspargeskartofler fra lammefjorden 1 kg 15 kr"
+    "Coop kartofler 400 g 12 kr",
+    "Irma små vildmose-kartofler 650 g 16 kr"
    ],
-   "smor": [
-    "Lurpak smør                                        eller smørbar 200 g 15 kr"
-   ],
-   "flaeskesteg": [
-    "Coop ovnklar flæskesteg 500 g 8.95 kr"
-   ],
-   "rodkaal": [
-    "Herregårdsrødkål 720 g 12 kr"
+   "svinestrimler": [
+    "Irma iberico secreto, kotelet med ben eller nakkekotelet 180 g 59 kr",
+    "Coop hamburgerryg eller nakkefilet 1,8 kg 139 kr"
    ],
    "kyllingebryst": [
-    "Rose kyllingebrystfilet eller -hele lår 1 kg 75 kr"
+    "Rose kyllingebrystfilet eller hele lår 1 kg 75 kr"
    ],
    "kyllingelaar": [
-    "Rose kyllingebrystfilet eller -hele lår 1 kg 75 kr"
+    "Rose kyllingebrystfilet eller hele lår 1 kg 75 kr"
    ],
    "moerbrad": [
-    "Coop røget hamburgerryg eller mørbrad af gris 1,73 kg 139 kr"
+    "Coop mørbrad af gris 1,1 kg 99 kr"
+   ],
+   "cremefraiche": [
+    "Coop creme fraiche 500 g 10 kr"
    ],
    "ost": [
-    "Klovborg skiveost 200 g 25 kr",
-    "Thise økologisk ost 248 g 35 kr",
-    "Klovborg skæreost 810 g 69 kr"
+    "Mammen skiveost 140 g 15 kr",
+    "Cheasy eller klovborg skæreost 495 g 45 kr"
    ],
    "laks": [
-    "Irma danske lakseportioner 200 g 49 kr",
-    "Glyngøre fersk laksefilet 600 g 99 kr"
+    "Glyngøre fersk laksefilet 600 g 79 kr"
    ],
    "hvidfisk": [
-    "Irma rødspættefileter 450 g 45 kr"
+    "Glyngøre fersk torskefilet 400 g 99 kr"
    ],
    "rejer": [
-    "Irma rejer 150 g 29 kr",
-    "Kaptajnens fangst rejer 200 g 35 kr"
-   ],
-   "helkylling": [
-    "Rose hel kylling 1,8 kg 69 kr"
+    "Irmas rejer 150 g 29 kr",
+    "Diskobay kutterrejer 230 g 45 kr"
    ],
    "citron": [
-    "Økologiske kernefri citroner 500 g 18 kr"
+    "Irma citron- eller hindbærtærte 430 g 55 kr"
+   ],
+   "yoghurt": [
+    "Thise økologisk yoghurt, acido eller kefir 1 stk 18 kr"
+   ],
+   "avocado": [
+    "Irma spisemoden avocado 3 stk 25 kr"
+   ],
+   "flaesk": [
+    "Coop hakket oksekød 14-18%, stegeflæsk eller koteletter 400 g 35 kr"
+   ],
+   "mozzarella": [
+    "Galbani mascarpone, mozzarella eller gorgonzola 125 ml 20 kr"
    ]
   },
   "lidl": {
    "hkokse": [
-    "Madværket hakket oksekød 400 g 29 kr",
+    "Madværket hakket oksekød 400 g 37.95 kr",
     "Madværket hakket oksekød 800 g 72.95 kr"
    ],
    "hkgris": [
-    "Madværket medister, julemedister eller hakket grisekød 500 g 20 kr",
+    "Madværket hakket grisekød 500 g 24.95 kr",
     "Madværket hakket grisekød 800 g 37.95 kr"
-   ],
-   "log": [
-    "Danske rødløg 500 g 6 kr"
    ],
    "peber": [
     "Butcher’s oksesteak med peberkant 250 g 39.95 kr"
@@ -342,26 +338,19 @@
     "Madværket skyr naturel 1 kg 19.95 kr"
    ],
    "kyllingfars": [
-    "Madværket hakket kyllingekød 400 g 29.95 kr",
-    "Rose hakket kylling eller kyllingebrystfilet 800 g 49 kr"
+    "Madværket hakket kyllingekød 400 g 29.95 kr"
    ],
    "salat": [
     "Freshona helbladet spinat 450 g 8.95 kr"
    ],
    "tomat": [
-    "Stilktomater 500 g 10 kr"
-   ],
-   "aeg": [
-    "Dava skrabeæg 8 stk 8 kr"
-   ],
-   "maelk": [
-    "Arla sødmælk 1 l 4.95 kr"
+    "Daddelcherrytomater 500 g 15 kr"
    ],
    "havregryn": [
     "Madværket grov- eller finvalsede havregryn 1 kg 7.95 kr"
    ],
    "kartofler": [
-    "Danske kartofler 2 kg 5 kr"
+    "Flensted flødekartofler 700 g 18 kr"
    ],
    "broccoli": [
     "Freshona broccoli- eller blomkålsris 500 g 9.95 kr",
@@ -379,10 +368,10 @@
     "Belbake hvedemel 2 kg 9.95 kr"
    ],
    "flaeskesteg": [
-    "Madværket flæskesteg 500 g 6.95 kr"
+    "Madværket flæskesteg 500 g 24.95 kr"
    ],
    "rodkaal": [
-    "Danske rødkål 1 kg 4 kr"
+    "Beauvais herregårdsrødkål 720 g 12.95 kr"
    ],
    "svinestrimler": [
     "Madværket nakkekoteletter eller kamkoteletter 400 g 29.95 kr",
@@ -393,7 +382,7 @@
     "Madværket kyllingebrystfilet 280 g 27.95 kr",
     "Madværket kyllingeinderfilet 350 g 29.95 kr",
     "Madværket kyllingebrystfilet 450 g 34.95 kr",
-    "Rose hakket kylling eller kyllingebrystfilet 800 g 49 kr",
+    "Madværket kyllingeinderfilet 650 g 49.95 kr",
     "Madværket kyllingebrystfilet eller hele -lår med ryg 1 kg 64.95 kr"
    ],
    "kyllingelaar": [
@@ -402,7 +391,10 @@
     "Madværket kyllingebrystfilet eller hele -lår med ryg 1 kg 64.95 kr"
    ],
    "moerbrad": [
-    "Madværket grisemørbrad med bimørbrad 500 g 39.95 kr"
+    "Madværket grisemørbrad 500 g 35 kr"
+   ],
+   "cremefraiche": [
+    "Madværket/ arla creme fraiche 200 g 10 kr"
    ],
    "ost": [
     "Milbona hvid ost i blok 250 g 13.95 kr",
@@ -416,17 +408,19 @@
     "Havblå laksefileter 225 g 43.95 kr",
     "Ocean sea laksefilet uden skind 250 g 44.95 kr",
     "Havblå laksefilet med skind 300 g 54.95 kr",
-    "Havblå hel laksefilet med skind 500 g 74.95 kr",
+    "Hel lakseside 500 g 69 kr",
     "Havblå hel laksefilet med skind 600 g 99.95 kr"
    ],
+   "hvidfisk": [
+    "Torskeportioner 200 g 29 kr",
+    "Torskeloins 250 g 59 kr"
+   ],
    "rejer": [
-    "Nautica grønlandsrejer 350 g 39 kr"
+    "Ocean sea vannameirejer 200 g 25 kr",
+    "Deluxe rejer med skal 1 kg 89 kr"
    ],
    "helkylling": [
     "Rose hel kylling 1,6 kg 49.95 kr"
-   ],
-   "citron": [
-    "Økologiske citroner 750 g 15 kr"
    ],
    "feta": [
     "Milbona hvid ost i blok 250 g 13.95 kr"
@@ -439,6 +433,9 @@
     "Mammen hytteost 200 g 8.95 kr",
     "Milbona hytteost 400 g 12.95 kr",
     "Mammen hytteost 450 g 14.95 kr"
+   ],
+   "avocado": [
+    "Avocado 700 g 20 kr"
    ],
    "flaesk": [
     "Madværket stegeflæsk i skiver 400 g 29.95 kr"
@@ -457,45 +454,121 @@
    "majs": [
     "Freshona søde majs 450 g 8.95 kr"
    ]
+  },
+  "foetex": {
+   "hakkedetomater": [
+    "Økologiske hakkede eller flåede tomater 400 g 6 kr"
+   ],
+   "hvidlog": [
+    "Mayonnaise med hvidløg 220 g 29.95 kr"
+   ],
+   "pasta": [
+    "Økologisk fuldkornspasta 500 g 8 kr"
+   ],
+   "tomat": [
+    "Intensity tomater 250 g 28 kr"
+   ],
+   "aeg": [
+    "Dava skrabeæg eller vagtelæg 8 stk 25 kr"
+   ],
+   "kartofler": [
+    "Babykartofler 700 g 18 kr",
+    "Danske aspargeskartofler 750 g 20 kr"
+   ],
+   "flaeskesteg": [
+    "Flæskestegsmenu 1 stk 99 kr"
+   ],
+   "rodkaal": [
+    "Rødkål 400 g 16.75 kr",
+    "Frikadeller med rødkål 1 stk 35 kr"
+   ],
+   "kyllingebryst": [
+    "Dansk kyllingebrystfilet 1 kg 75 kr"
+   ],
+   "kyllingelaar": [
+    "Udbenede kyllingeoverlår 800 g 59 kr"
+   ],
+   "moerbrad": [
+    "Mørbrad med svampesauce 1 stk 35 kr",
+    "Mørbrad af dansk gris eller røget hamburgerryg 1,65 kg 129 kr"
+   ],
+   "ost": [
+    "Cheese makers treasures skiveost 180 g 16 kr"
+   ],
+   "laks": [
+    "Laks med røræg og asparges 1 stk 35 kr",
+    "Laksestykke 600 g 89 kr"
+   ],
+   "hvidfisk": [
+    "Torskelever 123 g 18.25 kr",
+    "Rødspættefileter 450 g 64.95 kr"
+   ],
+   "rejer": [
+    "Royal greenland hummersuppe eller rejer 125 g 29 kr",
+    "Tunsteak, rejer eller gambas pil pil 200 g 55 kr",
+    "Vannameirejer 225 g 60.25 kr",
+    "Rejer i lage 300 g 74.95 kr"
+   ],
+   "helkylling": [
+    "Hel kylling 1,35 kg 115.08 kr"
+   ],
+   "feta": [
+    "Feta 150 g 29.95 kr"
+   ],
+   "citrus": [
+    "Clementiner 900 g 28 kr"
+   ],
+   "avocado": [
+    "Spisemodne avocadoer 3 stk 22 kr"
+   ],
+   "tun": [
+    "Tun i vand eller olie 140 g 12 kr"
+   ],
+   "mozzarella": [
+    "Bøffel mozzarella 125 g 19.95 kr"
+   ]
   }
  },
  "netto": {
   "hkokse": [
-   "Netto hakket oksekød 4-7% Til dig der stadig er i hakket-humør 350 g. pr. kg 111,43 350 g 39 kr til 2026-12-23"
+   "Netto hakket oksekød 8-12% eller burger boost af dansk okse 350-400 g. pr. kg max. 114,14 350 g 39 kr til 2026-12-31"
   ],
-  "hkgris": [
-   "Dansk medister eller hakket grisekød 8-12% 400 g 300 g 300-400 g. pr. kg max. 33,33 max. 6 stk. pr. variant pr. kunde pr. d 300 g 10 kr til 2026-12-23"
+  "kyllingfars": [
+   "Dansk kyllingebrystfilet, -inderfilet eller hakket kyllingekød 7-10% 400-700 g. pr. kg max. 87,50 400 g 35 kr til 2026-12-31"
   ],
-  "log": [
-   "Samsø rødløg 500 g. danmark. pr. kg 12,00 pr. pose 500 g 6 kr til 2026-12-23"
+  "tomat": [
+   "Cherry blommetomater mix 300 g. udenlandske. pr. kg 66,67 300 g 20 kr til 2026-12-31"
   ],
   "aeg": [
-   "Dava økologiske æg 8 stk. str. m/l. pr. stk. 2,50 max. 4 bakker pr. kunde pr. dag til denne pris 8 stk 20 kr til 2026-12-23"
-  ],
-  "maelk": [
-   "Arla sødmælk 1 liter. max. 3 stk. pr. kunde pr. dag til denne pris 1 l 3.95 kr til 2026-12-23"
+   "Dava danske frilandsæg 8 stk. str. m/l. pr. stk. 2,75 8 stk 22 kr til 2026-12-31"
   ],
   "kartofler": [
-   "Danske kartofler 2 kg. danmark. pr. kg 3,00 pr. pose 2 kg 6 kr til 2026-12-23"
+   "Salling princip babykartofler 700 g. udenlandske. pr. kg 21,43 700 g 15 kr til 2026-12-31"
   ],
-  "smor": [
-   "Kærgården original eller let 200 g. pr. kg 37,50 max. 6 stk. pr. variant pr. kunde pr. dag til denne pris 200 g 7.5 kr til 2026-12-23"
+  "kyllingebryst": [
+   "Dansk kyllingebrystfilet, -inderfilet eller hakket kyllingekød 7-10% 400-700 g. pr. kg max. 87,50 400 g 35 kr til 2026-12-31"
   ],
-  "flaeskesteg": [
-   "Ovnklar flæskesteg Uden ben. pr. kg 15,90 max. 3 stk. pr. kunde pr. dag til denne pris pr. 1/2 kg 500 g 7.95 kr til 2026-12-23"
+  "moerbrad": [
+   "Oksemørbrad Dyb-frost pr. kg 139,90 modnet i min. 14 dage max. 3 stk. pr. kunde pr. dag til  500 g 69.95 kr til 2026-12-31",
+   "Mørbrad af dansk gris 1650-2175 g. pr. kg max. 78,18 1,65 kg 129 kr til 2026-12-31"
   ],
   "cremefraiche": [
-   "Løgismose økologisk fraiche 9% eller creme fraiche 18% Fynsk mejerihåndværk af økologisk mælk 200 g. pr. kg 60,00 200 g 12 kr til 2026-12-23"
+   "Fraiche eller creme fraiche 200-500 g. 9%, 13%, 18% eller 38%. pr. kg max. 50,00 200 g 10 kr til 2026-12-31"
   ],
   "ost": [
-   "Klovborg skiveost 165-240 g. pr. kg max. 121,21 165 g 20 kr til 2026-12-23",
-   "Mammen skæreost Stort stykke 1,08-1,540 kg. pr. kg max. 91,67 1,08 kg 99 kr til 2026-12-23"
+   "Castello, montberg eller tartare ost 100-125 g. pr. kg max. 150,00 100 g 15 kr til 2026-12-31",
+   "Cheasy eller riberhus skiveost 200-240 g. pr. kg max. 100,00 200 g 20 kr til 2026-12-31",
+   "Klovborg skæreost Stort stykke 765-1035 g. pr. kg max. 84,97 765 g 65 kr til 2026-12-31"
+  ],
+  "laks": [
+   "Netto fersk laksestykke 600 g. pr. kg 131,67 600 g 79 kr til 2026-12-31"
   ],
   "rejer": [
-   "Grønlandske rejer 300-350 g. pr. kg max. 130,00 300 g 39 kr til 2026-12-23"
+   "Salling princip argentinske rødrejer eller gambas pil pil 210-225 g. pr. kg max. 233,33 210 g 49 kr til 2026-12-31",
+   "Salling princip grønlandske rejer 300-700 g. pr. kg max. 196,67 300 g 59 kr til 2026-12-31"
   ],
-  "citrus": [
-   "Clementiner 750 g. udenlandske. pr. kg 8,00 pr. net 750 g 6 kr til 2026-12-23"
+  "avocado": [
+   "Formodnede avocadoer 3 stk. udenlandske. pr. stk. 6,67 3 stk 20 kr til 2026-12-31"
   ]
  },
  "ingredients": {
@@ -503,16 +576,16 @@
    "EST Hakket oksekød 500 g 45 kr"
   ],
   "hkblanding": [
-   "TILBUD Hk. gris & kalv 8-12% 500 g 20 kr"
+   "EST Hakket gris & okse 500 g 40 kr"
   ],
   "hkgris": [
-   "TILBUD Hk. grisekød 8-12% 500 g 15 kr"
+   "EST Hakket grisekød 500 g 35 kr"
   ],
   "log": [
-   "TILBUD Løg 1 kg 6 kr"
+   "EST Løg 1 kg 10 kr"
   ],
   "peber": [
-   "EST Peberfrugt 1 stk 8 kr"
+   "TILBUD Rød peber 1 stk 7 kr"
   ],
   "gulerod": [
    "EST Gulerødder 1 kg 10 kr"
@@ -554,9 +627,10 @@
    "EST Sort peber 50 g 15 kr"
   ],
   "kyllingfars": [
-   "TILBUD Hk. kyllingekød 7-10% 400 g 20 kr"
+   "EST Hakket kylling 400 g 35 kr"
   ],
   "salat": [
+   "TILBUD Øko. salat mix 75 g 8 kr",
    "EST Salat / spinat 200 g 15 kr"
   ],
   "kaal": [
@@ -569,16 +643,16 @@
    "EST Agurk 1 stk 8 kr"
   ],
   "aeg": [
-   "TILBUD Skrabeæg 10 stk 15 kr"
+   "EST Æg 10 stk 30 kr"
   ],
   "maelk": [
-   "TILBUD Sødmælk 3,5% 1 l 3.95 kr"
+   "EST Mælk 1 l 12 kr"
   ],
   "havregryn": [
    "EST Havregryn 1 kg 12 kr"
   ],
   "kartofler": [
-   "TILBUD Skrælle kartofler 2 kg 7 kr"
+   "EST Kartofler 2 kg 20 kr"
   ],
   "aeble": [
    "EST Æbler 1 kg 15 kr"
@@ -590,24 +664,21 @@
    "EST Frosne grøntsager 750 g 15 kr"
   ],
   "smor": [
-   "TILBUD Lurpak smørbar 200 g 7 kr",
    "EST Smør 250 g 22 kr"
   ],
   "mel": [
    "EST Hvedemel 1 kg 10 kr"
   ],
   "flaeskesteg": [
-   "TILBUD Flæskesteg 1,45 kg 20.16 kr",
-   "TILBUD Flæskesteg 2,25 kg 31.28 kr"
+   "EST Flæskesteg 1,5 kg 80 kr"
   ],
   "rodkaal": [
-   "TILBUD Rødkål 1 kg 4 kr"
+   "EST Rødkål 1 stk 12 kr"
   ],
   "svinestrimler": [
    "EST Svinekød i strimler 400 g 40 kr"
   ],
   "kyllingebryst": [
-   "TILBUD Kyllingebrystfilet 280 g 25 kr",
    "EST Kyllingebryst 600 g 60 kr"
   ],
   "kyllingelaar": [
@@ -623,20 +694,24 @@
    "EST Karry 50 g 15 kr"
   ],
   "moerbrad": [
-   "EST Svinemørbrad 500 g 65 kr"
+   "EST Svinemørbrad 500 g 65 kr",
+   "TILBUD Fersk dansk mørbrad 1,9 kg 493.81 kr"
   ],
   "champignon": [
    "EST Champignon 250 g 12 kr"
   ],
   "cremefraiche": [
-   "EST Creme fraiche 200 g 10 kr"
+   "TILBUD Creme fraiche 18% 500 g 10 kr"
   ],
   "floede": [
    "EST Madlavningsfløde 250 ml 12 kr"
   ],
   "ost": [
-   "TILBUD Cheddar mature 250 g 25 kr",
-   "EST Ost 400 g 40 kr"
+   "TILBUD Port gudhjem 100 g 12 kr",
+   "TILBUD Burrata 120 g 15 kr",
+   "TILBUD Saint morgon 200 g 20 kr",
+   "TILBUD Gudenå glød 225 g 30 kr",
+   "TILBUD Mammen guld ml 45+ 585 g 39 kr"
   ],
   "porre": [
    "EST Porrer 2 stk 10 kr"
@@ -646,18 +721,19 @@
   ],
   "laks": [
    "EST Laksefilet 250 g 45 kr",
-   "TILBUD Laksefilet 600 g 89 kr"
+   "TILBUD Hel laksefilet 600 g 79 kr"
   ],
   "hvidfisk": [
-   "TILBUD Rødspættefileter 300 g 15 kr",
-   "EST Hvid fisk (torsk/sej) 400 g 40 kr"
+   "EST Hvid fisk (torsk/sej) 400 g 40 kr",
+   "TILBUD Store vesterhavs rødspætter 500 g 49 kr"
   ],
   "soja": [
    "EST Sojasauce 150 ml 15 kr"
   ],
   "rejer": [
-   "TILBUD Ekstra store rejer 200 g 20 kr",
-   "EST Rejer 300 g 35 kr"
+   "TILBUD Vannamei rejer rå 200 g 20 kr",
+   "EST Rejer 300 g 35 kr",
+   "TILBUD Grønlandske rejer 400 g 49 kr"
   ],
   "roedelinser": [
    "EST Røde linser 500 g 15 kr"
@@ -669,7 +745,6 @@
    "EST Oksekød i tern 500 g 60 kr"
   ],
   "helkylling": [
-   "TILBUD Hel kylling 1,35 kg 39 kr",
    "EST Hel kylling 1,4 kg 45 kr"
   ],
   "rodbeder": [
@@ -679,8 +754,7 @@
    "EST Citron 2 stk 8 kr"
   ],
   "rugbrod": [
-   "TILBUD Solsikkerugbrød 950 g 8 kr",
-   "EST Rugbrød 1 kg 18 kr"
+   "TILBUD Herkules 1 kg 12 kr"
   ],
   "nudler": [
    "EST Æggenudler 250 g 12 kr"
@@ -707,7 +781,7 @@
    "EST Frosne bær 500 g 25 kr"
   ],
   "citrus": [
-   "TILBUD Clementin land se vare 1 kg 7 kr"
+   "EST Clementiner 1 kg 15 kr"
   ],
   "yoghurt": [
    "EST Yoghurt naturel 1 l 18 kr"
@@ -726,7 +800,8 @@
   ],
   "rogetfisk": [
    "EST Røget fisk 100 g 25 kr",
-   "TILBUD Koldrøget laks 180 g 30 kr"
+   "TILBUD Røget norsk laks 140 g 45 kr",
+   "TILBUD Røget ørred 500 g 99 kr"
   ],
   "tun": [
    "EST Tun (dåse) 185 g 12 kr"
@@ -738,18 +813,17 @@
    "EST Flæsk i skiver 400 g 35 kr"
   ],
   "medister": [
-   "TILBUD Medister 400 g 25 kr",
    "EST Medister 500 g 30 kr"
   ],
   "bacon": [
    "EST Bacon i tern 150 g 15 kr",
-   "TILBUD Bacon i skiver 300 g 20 kr"
+   "TILBUD Sliced bacon 300 g 20 kr"
   ],
   "polser": [
    "EST Pølser 400 g 30 kr"
   ],
   "burgerboller": [
-   "EST Burgerboller 4 stk 18 kr"
+   "TILBUD Brioche burgerb. 360 g 9 kr"
   ],
   "tacokrydderi": [
    "EST Tacokrydderi 1 pose 8 kr"
@@ -764,11 +838,11 @@
    "EST Brun sauce 410 g 20 kr"
   ],
   "boller": [
-   "TILBUD Solsikkeboller 500 g 8 kr",
+   "TILBUD Rugbrødsboller 500 g 12 kr",
    "EST Boller 600 g 18 kr"
   ],
   "toast": [
-   "TILBUD Skagensbrød 650 g 8 kr",
+   "TILBUD Grov cafesandwich 400 g 12 kr",
    "EST Toastbrød 700 g 15 kr"
   ],
   "sukker": [
@@ -778,8 +852,7 @@
    "EST Leverpostej 500 g 15 kr"
   ],
   "skinke": [
-   "EST Skinke (pålæg) 100 g 15 kr",
-   "TILBUD Røget juleskinke 1 kg 49.9 kr"
+   "EST Skinke (pålæg) 100 g 15 kr"
   ],
   "pizzadej": [
    "EST Pizzadej 400 g 12 kr"
